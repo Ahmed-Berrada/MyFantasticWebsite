@@ -96,7 +96,7 @@ export const notesFr: Note[] = [
       { t: "h", text: "Ce que ça coûte" },
       {
         t: "p",
-        text: "Une file pleine refuse l'ordre aussitôt (`OVERLOADED`) au lieu de grandir sans limite : la surcharge se voit comme un refus explicite plutôt que comme une attente sans limite dans la file. Et la synchronisation sur disque à chaque commande est un compromis assumé : aucun ordre acquitté n'est perdu, au prix du débit. Je n'ai pas encore mesuré ce prix. Le benchmark JMH est la phase 6 du projet.",
+        text: "Une file pleine refuse l'ordre aussitôt (`OVERLOADED`) au lieu de grandir sans limite : la surcharge se voit comme un refus explicite plutôt que comme une attente sans limite dans la file. Et la synchronisation sur disque à chaque commande est un compromis assumé : aucun ordre acquitté n'est perdu, au prix du débit. Mesuré depuis : avec un fsync à chaque commande, un instrument traite environ 5 900 commandes par seconde, à 160 µs de médiane, contre 500 000 avec des écritures bufferisées (docs/performance.md dans le dépôt).",
       },
       {
         t: "p",
@@ -150,7 +150,7 @@ export const notesFr: Note[] = [
       { t: "h", text: "Les chiffres GPU" },
       {
         t: "p",
-        text: "Le pricer GPU du dépôt Monte-Carlo-Option-Pricing a commencé comme un notebook. Sa première exécution valorisait un call sur 100 millions de trajectoires : 295 s en Python pur, 7,4 s avec NumPy vectorisé et 0,46 s sur GPU avec CuPy. Soit 16 fois plus rapide que NumPy, la comparaison qui compte ; les 647 fois face à une boucle Python en disent plus sur la boucle que sur le GPU.",
+        text: "Le pricer GPU du dépôt Monte-Carlo-Option-Pricing a commencé comme un notebook. Sa première exécution valorisait un call sur 100 millions de trajectoires : 295 s en Python pur, 7,4 s avec NumPy vectorisé et 0,456 s sur GPU avec CuPy. Soit 16 fois plus rapide que NumPy, la comparaison qui compte ; les 647 fois face à une boucle Python en disent plus sur la boucle que sur le GPU.",
       },
       { t: "figure", id: "mc-speedup" },
       {
