@@ -34,8 +34,9 @@ export const en = {
   hero: {
     name: "Ahmed Berrada",
     role: "Software & AI engineer. I build systems that have to work, from New York's subway signalling to trading engines.",
-    open: "Open to a CDI in Paris from September 2027.",
-    status: "Final-year engineering student at ESIEA and apprentice software engineer at Siemens Mobility.",
+    open: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
+    status: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility.",
+    proof: "At Siemens Mobility I built the tool that tests the radio software of New York's subway. The teams in France and India use it today.",
     thesis: ["Right first.", "Then fast."],
     email: "Email me",
     cv: "Download CV",
@@ -183,7 +184,7 @@ export const en = {
     title: "Background",
     educationTitle: "Education",
     education:
-      "ESIEA, engineering degree (Master's level), computer science, artificial intelligence track, 2022 to 2027. Coursework: mathematics (probability, statistics, optimisation), algorithms, software development, architecture.",
+      "ESIEA, engineering degree (Master's level), computer science, artificial intelligence major, 2022 to 2027. Coursework: mathematics (probability, statistics, optimisation), algorithms, software development, architecture.",
     toolsTitle: "Tools",
     tools: [
       { label: "Programming", value: "C++, Java, Python, SQL, Bash" },
@@ -219,7 +220,7 @@ export const en = {
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Open to a CDI in Paris from September 2027.",
+    status: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
     live: "The train graph, radio link, order book and pricer on this site run live in your browser.",
   },
   notFound: {

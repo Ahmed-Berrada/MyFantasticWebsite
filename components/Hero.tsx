@@ -29,6 +29,8 @@ export default function Hero({ t, cvHref, cvOtherHref }: Props) {
             {t.open}
           </p>
           <p className="mt-2 max-w-[34rem] text-ink-2 text-pretty">{t.status}</p>
+          {/* The proof, in plain words, inside the first screen. Its figures are in the Siemens section below. */}
+          <p className="mt-4 max-w-[34rem] border-l-2 border-ink pl-4 font-medium text-pretty">{t.proof}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a

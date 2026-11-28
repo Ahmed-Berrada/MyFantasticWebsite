@@ -32,8 +32,9 @@ export const fr: Dict = {
   hero: {
     name: "Ahmed Berrada",
     role: "Ingénieur logiciel & IA. Je construis des systèmes qui doivent fonctionner, de la signalisation du métro de New York aux moteurs de trading.",
-    open: "Disponible pour un CDI à Paris à partir de septembre 2027.",
-    status: "Élève-ingénieur en dernière année à l'ESIEA et alternant ingénieur logiciel chez Siemens Mobility.",
+    open: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
+    status: "Élève-ingénieur en dernière année à l'ESIEA, majeure intelligence artificielle, et alternant ingénieur logiciel chez Siemens Mobility.",
+    proof: "Chez Siemens Mobility, j'ai construit l'outil qui teste le logiciel radio du métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
     thesis: ["D'abord juste.", "Ensuite rapide."],
     email: "M'écrire",
     cv: "Télécharger le CV",
@@ -181,7 +182,7 @@ export const fr: Dict = {
     title: "Parcours",
     educationTitle: "Formation",
     education:
-      "ESIEA, diplôme d'ingénieur (grade de master), informatique, spécialisation intelligence artificielle, 2022 à 2027. Cours : mathématiques (probabilités, statistiques, optimisation), algorithmique, développement logiciel, architecture.",
+      "ESIEA, diplôme d'ingénieur (grade de master), informatique, majeure intelligence artificielle, 2022 à 2027. Cours : mathématiques (probabilités, statistiques, optimisation), algorithmique, développement logiciel, architecture.",
     toolsTitle: "Outils",
     tools: [
       { label: "Programmation", value: "C++, Java, Python, SQL, Bash" },
@@ -217,7 +218,7 @@ export const fr: Dict = {
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Disponible pour un CDI à Paris à partir de septembre 2027.",
+    status: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
     live: "Le graphique de circulation, la liaison radio, le carnet d'ordres et le pricer de ce site tournent en direct dans votre navigateur.",
   },
   notFound: {
