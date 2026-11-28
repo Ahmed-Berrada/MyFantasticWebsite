@@ -7,7 +7,7 @@ export const casesFr: CaseStudy[] = [
     title: "Order Book : un moteur d'appariement, du prototype C++ à la plateforme",
     plain: "Un moteur d'appariement construit deux fois : en C++ pour mesurer sa vitesse, puis en Java 21, qui journalise chaque ordre et survit à un crash.",
     stack: "Prototype C++17 ; Java 21, Spring Boot, QuickFIX/J, FIX 4.4",
-    status: "Prototype C++ : mesuré, puis archivé. Moteur Java : phases 0 à 3 terminées, phase 4 en cours, pas de chiffres de performance avant la phase 6.",
+    status: "Prototype C++ : mesuré, puis archivé. Moteur Java : phases 0 à 3 terminées, phase 4 en cours, résultats JMH et de latence publiés dans le dépôt.",
     repos: [
       { label: "Order_Book sur GitHub", href: "https://github.com/Ahmed-Berrada/Order_Book" },
       { label: "Prototype C++ (lob-engine, archivé)", href: "https://github.com/Ahmed-Berrada/lob-engine" },
@@ -100,7 +100,7 @@ export const casesFr: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "Le moteur Java n'a pas encore de chiffres de performance : les micro-benchmarks JMH et le chemin critique sans allocation sont la phase 6. Tous les chiffres ci-dessous sont ceux du prototype C++ et ne disent rien du code Java.",
+            text: "Les résultats JMH et de latence du moteur Java sont publiés dans son dépôt (docs/performance.md), mesurés sur un conteneur cloud partagé, pas sur ce portable. Tous les chiffres ci-dessous sont ceux du prototype C++ et ne disent rien du code Java.",
           },
           { t: "h", text: "Vitesse : le prototype C++" },
           {

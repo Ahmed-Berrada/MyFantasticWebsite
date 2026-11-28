@@ -107,7 +107,7 @@ export const en = {
         "The core of a trading venue in Java 21, built to be right first: orders over FIX 4.4 or REST, each one journaled before it is matched, and the exact state rebuilt after a crash.",
       facts: [
         "Checked by property-based tests, a reference model, a SIGKILL crash test and FIX session tests over a real socket, with a 90% coverage gate in CI.",
-        "Benchmarking the Java engine is the next phase, on purpose: correctness came first.",
+        "Correctness came first, then measurement: the Java engine's JMH and latency results are published, with their limits.",
         "It started as a C++ prototype, now archived, measured at a 149 ns median per operation on a laptop.",
       ],
       demo: "A TypeScript port of the prototype's structure, running in this tab. Press run.",

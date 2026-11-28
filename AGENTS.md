@@ -25,7 +25,7 @@
 - Every number must trace to the CV (v3), a repository README or CI, or `src/content/bench` (measured with
   `scripts/bench-lob-engine.sh`). Do not round up, merge projects or quote a figure under a project it does not belong to:
   Order Book is one project built twice: **lob-engine** (C++17, archived) is its prototype and owns every latency
-  figure; the Java engine (Order_Book repo) owns the correctness work and has no performance numbers until its phase 6.
+  figure; the Java engine (Order_Book repo) owns the correctness work and publishes its own JMH and latency results (docs/performance.md, shared 4 vCPU cloud container); never mix them with the C++ ones.
   Always say which version a number belongs to. `/work/lob-engine` redirects to `/work/order-book`.
 - Quote the first published lob-engine figures next to the reproduced ones, and say which is which. The README did not
   record the hardware of the first run; the reproductions are from an HP ProBook 450 G7 (i7-10510U, powersave governor, no pinning).

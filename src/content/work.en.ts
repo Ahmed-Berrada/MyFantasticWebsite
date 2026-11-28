@@ -10,7 +10,7 @@ export const casesEn: CaseStudy[] = [
     title: "Order Book: a matching engine, from C++ prototype to venue core",
     plain: "A matching engine built twice: in C++ to learn how fast a book can match, then in Java 21 as a venue core that journals every order and survives a crash.",
     stack: "C++17 prototype; Java 21, Spring Boot, QuickFIX/J, FIX 4.4",
-    status: "C++ prototype: measured, then archived. Java engine: phases 0 to 3 complete, phase 4 in progress, no performance numbers until phase 6.",
+    status: "C++ prototype: measured, then archived. Java engine: phases 0 to 3 complete, phase 4 in progress, JMH and latency results published in the repository.",
     repos: [
       { label: "Order_Book on GitHub", href: "https://github.com/Ahmed-Berrada/Order_Book" },
       { label: "C++ prototype (lob-engine, archived)", href: "https://github.com/Ahmed-Berrada/lob-engine" },
@@ -103,7 +103,7 @@ export const casesEn: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "The Java engine has no performance numbers yet: JMH micro-benchmarks and the zero-allocation hot path are phase 6. Every figure below is the C++ prototype's and says nothing about the Java code.",
+            text: "The Java engine's own JMH and latency results are published in its repository (docs/performance.md), measured on a shared cloud container, not on this laptop. Every figure below is the C++ prototype's and says nothing about the Java code.",
           },
           { t: "h", text: "Speed: the C++ prototype" },
           {
