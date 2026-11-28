@@ -114,13 +114,6 @@ export const fr: Dict = {
       prototype: "Prototype C++ sur GitHub",
       show: "Voir le carnet d'ordres en direct",
     },
-    ai: {
-      title: "Projet IA",
-      plain: "En construction. Il arrive ici avec son code, ce qu'il fait et ce qu'il a mesuré, dès qu'il sera livré.",
-      header: "projet ia",
-      status: "en cours",
-      aria: "Un réseau animé que traversent des signaux : un espace réservé pendant que le projet IA se construit.",
-    },
     pricer: {
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",
     },

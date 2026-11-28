@@ -1,6 +1,5 @@
 import Link from "next/link";
 import LiveOrderBook from "./LiveOrderBook";
-import AiPlaceholder from "./AiPlaceholder";
 import PhoneReveal from "./PhoneReveal";
 import { localPath } from "@/src/lib/seo";
 import type { Dict } from "@/src/content";
@@ -92,14 +91,6 @@ export default function Work({ t, lang }: { t: Dict["work"]; lang: Lang }) {
           </PhoneReveal>
         </Project>
 
-        {/* The AI project, while it is being built: what it is and when it lands, beside a quiet animation. */}
-        <article className="mt-12 grid gap-8 border-t border-line pt-10 md:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-20">
-          <div>
-            <h3 className="font-display text-4xl leading-tight font-medium tracking-tight md:text-5xl">{t.ai.title}</h3>
-            <p className="mt-3 max-w-[36rem] text-lg leading-relaxed text-ink-2 text-pretty">{t.ai.plain}</p>
-          </div>
-          <AiPlaceholder header={t.ai.header} status={t.ai.status} aria={t.ai.aria} />
-        </article>
       </div>
     </section>
   );

@@ -116,13 +116,6 @@ export const en = {
       prototype: "C++ prototype on GitHub",
       show: "Show the live order book",
     },
-    ai: {
-      title: "AI project",
-      plain: "Building now. It lands here with its code, what it does and what it measured, as soon as it ships.",
-      header: "ai project",
-      status: "in progress",
-      aria: "An animated network with signals moving through it: a placeholder while the AI project is being built.",
-    },
     pricer: {
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",
     },
