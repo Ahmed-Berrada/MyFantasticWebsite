@@ -35,7 +35,7 @@ export const en = {
     name: "Ahmed Berrada",
     role: "Software & AI engineer. I build systems that have to work, from New York's subway signalling to trading engines.",
     open: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
-    status: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility.",
+    status: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility. French, English and Arabic.",
     proof: "At Siemens Mobility I built the tool that tests the radio software of New York's subway. The teams in France and India use it today.",
     thesis: ["Right first.", "Then fast."],
     email: "Email me",

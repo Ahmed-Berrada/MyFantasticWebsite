@@ -33,7 +33,7 @@ export const fr: Dict = {
     name: "Ahmed Berrada",
     role: "Ingénieur logiciel & IA. Je construis des systèmes qui doivent fonctionner, de la signalisation du métro de New York aux moteurs de trading.",
     open: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
-    status: "Élève-ingénieur en dernière année à l'ESIEA, majeure intelligence artificielle, et alternant ingénieur logiciel chez Siemens Mobility.",
+    status: "Élève-ingénieur en dernière année à l'ESIEA, majeure intelligence artificielle, et alternant ingénieur logiciel chez Siemens Mobility. Français, anglais et arabe.",
     proof: "Chez Siemens Mobility, j'ai construit l'outil qui teste le logiciel radio du métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
     thesis: ["D'abord juste.", "Ensuite rapide."],
     email: "M'écrire",

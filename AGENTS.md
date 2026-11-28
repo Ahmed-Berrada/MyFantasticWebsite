@@ -2,11 +2,13 @@
 
 ## Project snapshot
 - Portfolio for ahmedberrada.com. Goal: a recruiter knows within 10 seconds who he is, what job he wants, his proof
-  and how to reach him. Headline: "Software & AI engineer", open to a CDI in Paris from September 2027. Targets the
+  and how to reach him. Headline: "Software & AI engineer" (AI is his ESIEA major), open to a CDI in Paris from
+  September 2027 or a role abroad with visa sponsorship (he needs one everywhere outside France; not Morocco). No phone
+  number anywhere public, site or CV PDFs. Targets the
   best-paid roles (finance first, then AI and maths). Siemens Mobility is the flagship story; the slogan
   "Right first. Then fast." is a subtitle.
 - Home page, in this order: Hero (name largest, role, CDI line, Email / CV / LinkedIn, Crosstown graph) -> Siemens
-  (project + dated path) -> Work (Order Book, AI project in progress) -> Writing (compact list) -> Background (two-line
+  (project + dated path) -> Work (Order Book; the AI project returns only once shipped) -> Writing (compact list) -> Background (two-line
   metro map + education, tools, languages) -> Contact. Only two interactive pieces on it: the hero graph and the
   order-book demo (behind a button on phones). Every number appears once per depth: once on the home page, then in
   detail in the case study. Keep it short: about 4,800 px on desktop, about 8 phone screens today.
@@ -38,8 +40,8 @@
 - The C++ prototype pools its orders but is not allocation-free (id map, new levels, trade vectors): never claim
   "no allocation" for it. Name the benchmark's limits rather than hide them.
 - No invented testimonials, logos or client claims. The AWS certificate and the `/consulting` page are deliberately not on the site.
-- Projects shown: Order Book (Java engine leads, the archived C++ prototype in one line) and the AI project (a
-  placeholder card, `AiPlaceholder`, until it ships; replace it with a real card and case study then). The GPU pricer
+- Projects shown: Order Book (Java engine leads, the archived C++ prototype in one line). The AI project gets a card
+  and a case study only once it ships, after a GitHub audit; no placeholder. The GPU pricer
   lives only in its note. The market data pipeline was removed (not hosted); its URLs redirect (307) to `#work`.
 - Case studies and notes end with `PageEnd` (next page, email, CV). Errors render `ErrorPage` per language; the 404 sits
   inside `SiteShell`.
@@ -57,6 +59,9 @@
 - The radio demo takes input from its own field, never from a window-wide key listener. Hover state must survive a
   frame getting shorter (guard indexes against the current frame).
 - Large statistics never animate through wrong values.
+- The hero carries a plain-words proof line; the Siemens section on the home page avoids acronyms beyond CBTC (they
+  live in the case study). The radio demo shows a two-car New York subway train and labels every device in plain
+  words; typing `sl` in its field sends an original ASCII steam locomotive across (a wink, never the main visual).
 - The radio demo is a figure in the Siemens case study (`radio-link`); the Monte Carlo lab and speed-up chart are
   figures in their note (`mc-lab`, `mc-speedup`). `components/figures/Figure.tsx` maps the ids.
 
