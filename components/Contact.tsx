@@ -34,12 +34,12 @@ export default function Contact({ t, cvEn, cvFr }: Props) {
             {t.github}
           </a>
           {cvEn && (
-            <a href={cvEn} className="link link-tap">
+            <a href={cvEn} download className="link link-tap">
               {t.cvEn}
             </a>
           )}
           {cvFr && (
-            <a href={cvFr} className="link link-tap">
+            <a href={cvFr} download className="link link-tap">
               {t.cvFr}
             </a>
           )}

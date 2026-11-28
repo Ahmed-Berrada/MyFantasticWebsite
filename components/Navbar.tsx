@@ -46,8 +46,13 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
   }, [open]);
 
   /** The section a page belongs to, for aria-current: notes under Writing, case studies under Work. */
-  const current = (href: string) =>
-    (href.endsWith("/writing") && pathname.includes("/writing")) || (href.endsWith("#work") && pathname.includes("/work/"));
+  const current = (href: string) => {
+    // The Siemens case study belongs to the Siemens section, the other case studies to Work.
+    const siemensCase = pathname.includes("/work/cbtc-validation");
+    if (href.endsWith("#siemens")) return siemensCase;
+    if (href.endsWith("#work")) return pathname.includes("/work/") && !siemensCase;
+    return href.endsWith("/writing") && pathname.includes("/writing");
+  };
 
   const links = [
     { label: t.siemens, href: `${home}#siemens` },
@@ -90,7 +95,7 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
             {t.switchShort}
           </a>
           {cvHref && (
-            <a href={cvHref} className="rounded-[3px] bg-ink px-3.5 py-1.5 text-ground transition-colors hover:bg-accent hover:text-ink active:translate-y-px">
+            <a href={cvHref} download className="rounded-[3px] bg-ink px-3.5 py-1.5 text-ground transition-colors hover:bg-accent hover:text-ink active:translate-y-px">
               {t.cv}
             </a>
           )}
@@ -122,7 +127,7 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
                 {t.github}
               </a>
               {cvHref && (
-                <a href={cvHref} className="link link-tap">
+                <a href={cvHref} download className="link link-tap">
                   {t.cv}
                 </a>
               )}
