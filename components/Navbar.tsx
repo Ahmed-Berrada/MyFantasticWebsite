@@ -95,7 +95,7 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
             {t.switchShort}
           </a>
           {cvHref && (
-            <a href={cvHref} download className="rounded-[3px] bg-ink px-3.5 py-1.5 text-ground transition-colors hover:bg-accent hover:text-ink active:translate-y-px">
+            <a href={cvHref} download className="rounded-[3px] bg-ink px-3.5 py-1.5 text-ground transition-colors hover:bg-ink-2 active:translate-y-px">
               {t.cv}
             </a>
           )}

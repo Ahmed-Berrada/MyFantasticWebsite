@@ -70,7 +70,7 @@ export default function MetroMap({ stops, lines, label }: { stops: Stop[]; lines
                 {/* On a phone the date sits before the name, on one line; on the desktop map it sits above. */}
                 <p className="leading-tight">
                   <span className="mr-2 text-sm text-muted tabular lg:mr-0 lg:block">{s.when}</span>
-                  <span className={`lg:mt-0.5 lg:block ${end || work ? "font-display text-lg font-semibold" : "font-medium"}`}>{s.name}</span>
+                  <span className={`leading-tight lg:mt-0.5 lg:block ${end || work ? "font-display text-lg font-semibold" : "font-medium"}`}>{s.name}</span>
                 </p>
                 <p className="mt-1 text-sm leading-snug text-pretty text-ink-2">{s.note}</p>
               </div>

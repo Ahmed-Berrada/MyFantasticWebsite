@@ -104,7 +104,8 @@ body::after {
   font-size: 12px;
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 100ms ease;
 }
-.demo-button:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.demo-button:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.demo-button-quiet:hover { background: var(--sunken); color: var(--ink); border-color: var(--ink); }
 .demo-button:active { transform: scale(0.97); }
 .demo-button-quiet { background: transparent; color: var(--ink-2); border-color: var(--line-2); }
 @media (pointer: coarse) { .demo-button { min-height: 2.75rem; } }
