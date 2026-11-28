@@ -110,7 +110,7 @@ export const fr: Dict = {
         "Le benchmark du moteur Java est la prochaine phase, volontairement : la justesse d'abord.",
         "Il a commencé comme un prototype C++, aujourd'hui archivé, mesuré à 149 ns de médiane par opération sur un portable.",
       ],
-      demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet. Appuyez sur lancer.",
+      demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet.",
       repo: "Order_Book sur GitHub",
       prototype: "Prototype C++ sur GitHub",
       show: "Voir le carnet d'ordres en direct",

@@ -112,7 +112,7 @@ export const en = {
         "Benchmarking the Java engine is the next phase, on purpose: correctness came first.",
         "It started as a C++ prototype, now archived, measured at a 149 ns median per operation on a laptop.",
       ],
-      demo: "A TypeScript port of the prototype's structure, running in this tab. Press run.",
+      demo: "A TypeScript port of the prototype's structure, running in this tab.",
       repo: "Order_Book on GitHub",
       prototype: "C++ prototype on GitHub",
       show: "Show the live order book",
