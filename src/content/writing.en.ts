@@ -96,7 +96,7 @@ export const notesEn: Note[] = [
       { t: "h", text: "What it costs" },
       {
         t: "p",
-        text: "A full queue refuses the order at once (`OVERLOADED`) instead of growing without bound, so overload shows up as a visible refusal instead of unbounded queueing delay. And the sync to disk per command is a deliberate trade: no acknowledged order is lost, at the price of throughput. I have not measured that price yet. JMH benchmarking is phase 6 of the project.",
+        text: "A full queue refuses the order at once (`OVERLOADED`) instead of growing without bound, so overload shows up as a visible refusal instead of unbounded queueing delay. And the sync to disk per command is a deliberate trade: no acknowledged order is lost, at the price of throughput. Measured since: with fsync on every command, one instrument does about 5,900 commands a second at a 160 µs median, against 500,000 with buffered writes (docs/performance.md in the repository).",
       },
       {
         t: "p",
@@ -150,7 +150,7 @@ export const notesEn: Note[] = [
       { t: "h", text: "The GPU numbers" },
       {
         t: "p",
-        text: "The GPU pricer in the Monte-Carlo-Option-Pricing repository started as a notebook. Its first run priced a call with 100 million paths: 295 s in pure Python, 7.4 s with vectorised NumPy and 0.46 s on a GPU with CuPy. That is 16 times faster than NumPy, which is the comparison that matters; the 647 times against a Python loop says more about the loop than about the GPU.",
+        text: "The GPU pricer in the Monte-Carlo-Option-Pricing repository started as a notebook. Its first run priced a call with 100 million paths: 295 s in pure Python, 7.4 s with vectorised NumPy and 0.456 s on a GPU with CuPy. That is 16 times faster than NumPy, which is the comparison that matters; the 647 times against a Python loop says more about the loop than about the GPU.",
       },
       { t: "figure", id: "mc-speedup" },
       {
