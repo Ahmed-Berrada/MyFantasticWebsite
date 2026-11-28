@@ -37,7 +37,7 @@ export const fr: Dict = {
     proof: "Chez Siemens Mobility, j'ai construit l'outil qui teste le logiciel radio du métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
     thesis: ["D'abord juste.", "Ensuite rapide."],
     email: "M'écrire",
-    cv: "Télécharger le CV",
+    cv: "CV (PDF)",
     linkedin: "LinkedIn",
     cvOther: "CV in English",
     graph: {

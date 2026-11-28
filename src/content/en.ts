@@ -39,7 +39,7 @@ export const en = {
     proof: "At Siemens Mobility I built the tool that tests the radio software of New York's subway. The teams in France and India use it today.",
     thesis: ["Right first.", "Then fast."],
     email: "Email me",
-    cv: "Download CV",
+    cv: "CV (PDF)",
     linkedin: "LinkedIn",
     cvOther: "CV en français",
     graph: {
