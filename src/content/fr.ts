@@ -56,7 +56,7 @@ export const fr: Dict = {
     since: "Depuis septembre 2025, alternance jusqu'en août 2027",
     title: "Siemens Mobility",
     subtitle: "Ingénieur logiciel. Châtillon, France.",
-    lede: "New York City Transit fait passer sa ligne de métro Crosstown au contrôle des trains par radio (CBTC) sur 5G. Siemens Mobility fournit la passerelle radio entre les trains et la voie, logiciel critique de sécurité selon CENELEC EN 50128, ainsi que les équipements radio embarqués et le système de supervision des trains. Je développe ce qui sert à tester la passerelle.",
+    lede: "New York fait passer sa ligne de métro Crosstown à des trains pilotés par radio (CBTC), sur 5G. Siemens Mobility fournit la passerelle radio entre les trains et la voie : un logiciel de sécurité, qu'il faut prouver juste avant qu'un train roule avec. Je construis l'outil qui le teste.",
     pathLabel: "Ce que j'ai construit, dans l'ordre",
     path: [
       { when: "sept. 2025", text: "Arrivée chez Siemens Mobility à Châtillon en alternance. Il n'y avait ni banc de test ni outil sur lequel s'appuyer." },

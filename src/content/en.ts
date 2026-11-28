@@ -58,7 +58,7 @@ export const en = {
     since: "Since September 2025, apprenticeship until August 2027",
     title: "Siemens Mobility",
     subtitle: "Software engineer. Châtillon, France.",
-    lede: "New York City Transit is moving its Crosstown subway line to radio-based train control (CBTC) over 5G. Siemens Mobility supplies the radio gateway between the trains and the trackside, safety-critical software under CENELEC EN 50128, with the onboard radio equipment and the train supervision system. I build what the gateway is tested with.",
+    lede: "New York is moving its Crosstown subway line to trains controlled by radio (CBTC), over 5G. Siemens Mobility supplies the radio gateway between the trains and the track: safety-critical software that has to be proven right before a train runs on it. I build the tool that tests it.",
     pathLabel: "What I built, in order",
     path: [
       { when: "Sep 2025", text: "Joined Siemens Mobility in Châtillon as an apprentice. There was no test bench and no tool to start from." },

@@ -221,7 +221,7 @@ export const casesFr: CaseStudy[] = [
           {
             t: "list",
             items: [
-              "Logiciel de sécurité, développé selon la norme CENELEC EN 50128.",
+              "Logiciel de sécurité, développé selon la norme CENELEC EN 50128 (remplacée depuis par l'EN 50716).",
               "Scrum, en anglais, avec les équipes radio, logiciel embarqué et test en France et en Inde.",
               "Les messages doivent être exacts à l'octet près : trame UDP et somme de contrôle CRC-32/MPEG-2.",
               "Des personnes qui ne programment pas doivent pouvoir écrire et exécuter des scénarios.",
@@ -254,7 +254,6 @@ export const casesFr: CaseStudy[] = [
               ["Scénarios", "300+"],
               ["Utilisateurs", "9 personnes, dans l'équipe de validation à Châtillon et l'équipe logicielle à Pune : 5 développeurs et 4 non-développeurs formés, qui écrivent et exécutent leurs propres scénarios"],
               ["Livré pour", "la version 4.2 du CRG"],
-              ["Pourquoi c'est indispensable", "le CRG ne fonctionne qu'avec les équipements bord et sol ; sur le banc, le simulateur tient ce rôle"],
             ],
           },
           {

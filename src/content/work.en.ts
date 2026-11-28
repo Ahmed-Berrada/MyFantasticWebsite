@@ -224,7 +224,7 @@ export const casesEn: CaseStudy[] = [
           {
             t: "list",
             items: [
-              "Safety-critical software, developed under CENELEC EN 50128.",
+              "Safety-critical software, developed under CENELEC EN 50128 (since superseded by EN 50716).",
               "Scrum, in English, with the radio, embedded software and test teams in France and India.",
               "Messages must be byte-exact: UDP framing and a CRC-32/MPEG-2 checksum.",
               "People who do not write code have to be able to write and run scenarios.",
@@ -257,7 +257,6 @@ export const casesEn: CaseStudy[] = [
               ["Scenarios", "300+"],
               ["Users", "9 people, in the validation team in Châtillon and the software team in Pune: 5 developers and 4 trained non-developers, who write and run their own scenarios"],
               ["Delivered for", "CRG release 4.2"],
-              ["Why it matters", "the CRG only runs against train and trackside equipment; on the bench, the simulator is that equipment"],
             ],
           },
           {
