@@ -208,7 +208,7 @@ export const fr: Dict = {
   },
   contact: {
     title: "Vous recrutez pour septembre 2027 ?",
-    lede: "Je cherche un CDI d'ingénieur logiciel à Paris à partir de septembre 2027 : logiciel critique ou embarqué, outillage de test et de validation, infrastructure backend, ou systèmes basse latence et de trading. Disponible dès maintenant pour des entretiens, en français ou en anglais.",
+    lede: "Je cherche un CDI à partir de septembre 2027, à Paris ou à l'étranger avec parrainage de visa : systèmes basse latence et de trading, infrastructure IA et ML, logiciel critique et outillage de test, ou conseil technologique et rôles produit proches de l'ingénierie. Disponible dès maintenant pour des entretiens, en français ou en anglais.",
     copy: "Copier",
     copied: "Copié",
     linkedin: "LinkedIn",

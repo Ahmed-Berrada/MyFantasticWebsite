@@ -210,7 +210,7 @@ export const en = {
   },
   contact: {
     title: "Hiring for September 2027?",
-    lede: "I am looking for a permanent software engineering role (CDI) in Paris from September 2027: critical or embedded software, test and validation tooling, backend infrastructure, or low-latency and trading systems. Available for interviews now, in French or English.",
+    lede: "I am looking for a permanent role from September 2027, in Paris or abroad with visa sponsorship: low-latency and trading systems, AI and ML infrastructure, critical software and test tooling, or technology consulting and product roles close to engineering. Available for interviews now, in French or English.",
     copy: "Copy",
     copied: "Copied",
     linkedin: "LinkedIn",
