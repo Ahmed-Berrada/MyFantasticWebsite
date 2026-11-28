@@ -9,14 +9,24 @@ import type { Dict } from "@/src/content";
 const hex = (n: number, w = 2) => n.toString(16).toUpperCase().padStart(w, "0");
 
 // Scene geometry (SVG units)
-const TRACK_Y = 58;
-const MASTS = [190, 450];
-const ZC = { x: 548, y: 112 };
-const CRG = { x: 262, y: 148, w: 116, h: 40 };
+const W = 640;
+const H = 240;
+const TRACK_Y = 98;
+const MASTS = [200, 470];
+const MAST_TOP = 30;
+const ZC = { x: 560, y: 152 };
+const CRG = { x: 262, y: 178, w: 116, h: 54 };
 const CRG_IN = { x: CRG.x + CRG.w / 2, y: CRG.y };
+/** Two cars of a New York subway train, drawn in profile. */
+const CAR_W = 66;
+const CAR_H = 30;
+const TRAIN_W = CAR_W * 2 + 4;
+const TRAIN_TOP = TRACK_Y - CAR_H - 5;
 const LOOP_MS = 14000;
 const MSG_EVERY_MS = 1700;
 const TRAVEL_MS = 700;
+/** How long the steam locomotive takes to cross when someone types `sl`. */
+const STEAM_MS = 5200;
 
 interface Pulse {
   source: Source;
@@ -41,7 +51,10 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
   const lastTyped = useRef(-Infinity);
   const nextMsg = useRef(0);
 
-  const trainX = (t: number) => 40 + ((t % LOOP_MS) / LOOP_MS) * 520;
+  const trainX = (t: number) => 16 + ((t % LOOP_MS) / LOOP_MS) * (W - 32 - TRAIN_W);
+  const [steam, setSteam] = useState(false);
+  const steamTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(steamTimer.current), []);
 
   // Animation clock + automatic messages
   useEffect(() => {
@@ -60,10 +73,10 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
         const mast = MASTS.reduce((a, b) => (Math.abs(b - tx) < Math.abs(a - tx) ? b : a));
         pulse.current =
           source === "CC"
-            ? { source, from: { x: tx + 27, y: TRACK_Y - 10 }, via: { x: mast, y: 22 }, start: t }
+            ? { source, from: { x: tx + TRAIN_W / 2, y: TRAIN_TOP }, via: { x: mast, y: MAST_TOP }, start: t }
             : source === "ZC"
               ? { source, from: { x: ZC.x, y: ZC.y }, start: t }
-              : { source, from: { x: mast, y: 22 }, start: t };
+              : { source, from: { x: mast, y: MAST_TOP }, start: t };
       }
       const p = pulse.current;
       if (p && t - p.start >= TRAVEL_MS) {
@@ -103,9 +116,15 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
     seqRef.current = (seqRef.current + 1) & 0xffff;
     setFrame(buildFrame("you", seqRef.current, next));
     setRevealed(Infinity);
+    // A wink for anyone who has typed `sl` instead of `ls`: a steam locomotive crosses the scene.
+    if (value.trim().toLowerCase() === "sl" && !reduced) {
+      setSteam(true);
+      window.clearTimeout(steamTimer.current);
+      steamTimer.current = window.setTimeout(() => setSteam(false), STEAM_MS);
+    }
   };
 
-  const tx = reduced ? 300 : trainX(now);
+  const tx = reduced ? 250 : trainX(now);
   let dot: { x: number; y: number } | null = null;
   let ripple = 0;
   if (p) {
@@ -135,40 +154,45 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
         <span className="text-muted">{t.simulated}</span>
       </div>
 
-      <svg viewBox="0 0 640 200" className="radio-scene block h-auto max-h-[260px] w-full" role="img" aria-label={t.aria}>
+      {/* The scene is a size container, so the sl locomotive can start exactly at its right edge. */}
+      <div className="scroll-x relative overflow-x-auto [--scroll-bg:var(--sheet)] [container-type:inline-size] sm:overflow-visible">
+      {/* Below sm the scene keeps 600 units of width and scrolls, rather than shrinking its labels to 5 px. */}
+      <svg viewBox={`0 0 ${W} ${H}`} className="radio-scene block h-auto max-h-[300px] w-full min-w-[600px] sm:min-w-0" role="img" aria-label={t.aria}>
         {/* track */}
         <line x1="16" x2="624" y1={TRACK_Y} y2={TRACK_Y} stroke="var(--ink-2)" strokeWidth="1.5" />
         {Array.from({ length: 39 }, (_, i) => (
           <line key={i} x1={20 + i * 16} x2={20 + i * 16} y1={TRACK_Y - 3} y2={TRACK_Y + 3} stroke="var(--line-2)" />
         ))}
 
-        {/* radio gateways */}
+        {/* trackside radios (WRG) */}
         {MASTS.map((m) => (
           <g key={m}>
-            <line x1={m} x2={m} y1={22} y2={TRACK_Y - 6} stroke="var(--ink-2)" strokeDasharray="3 3" />
-            <path d={`M${m - 7},30 L${m},16 L${m + 7},30`} fill="none" stroke="var(--ink-2)" strokeDasharray="3 2" />
-            <text className="rl-label" x={m + 10} y={22} fontSize="11" fontFamily="var(--font-martian)" fill="var(--muted)">WRG</text>
+            <line x1={m} x2={m} y1={MAST_TOP} y2={TRACK_Y - 4} stroke="var(--ink-2)" strokeDasharray="3 3" />
+            <path d={`M${m - 7},${MAST_TOP + 8} L${m},${MAST_TOP - 6} L${m + 7},${MAST_TOP + 8}`} fill="none" stroke="var(--ink-2)" strokeDasharray="3 2" />
+            <text className="rl-label" x={m + 11} y={MAST_TOP - 2} fontSize="11" fontWeight="600" fontFamily="var(--font-martian)" fill="var(--ink-2)">WRG</text>
+            <text className="rl-note" x={m + 11} y={MAST_TOP + 11} fontSize="9.5" fontFamily="var(--font-martian)" fill="var(--muted)">{t.labels.wrg}</text>
           </g>
         ))}
 
-        {/* train (CC onboard) */}
-        <g transform={`translate(${tx},${TRACK_Y - 15})`}>
-          <rect width="54" height="12" rx="3" fill="var(--sheet)" stroke="var(--ink)" strokeDasharray="4 2" />
-          <rect x="6" y="3" width="8" height="4" fill="var(--ink-2)" />
-          <rect x="20" y="3" width="8" height="4" fill="var(--ink-2)" />
-          <rect x="34" y="3" width="8" height="4" fill="var(--ink-2)" />
-          <text className="rl-label" x="0" y="-5" fontSize="11" fontFamily="var(--font-martian)" fill="var(--muted)">CC</text>
+        {/* the train: two subway cars, onboard computer (CC) */}
+        <g transform={`translate(${tx},${TRAIN_TOP})`} className="transition-opacity duration-300" opacity={steam ? 0 : 1}>
+          <text className="rl-label" x="0" y="-16" fontSize="11" fontWeight="600" fontFamily="var(--font-martian)" fill="var(--ink-2)">CC</text>
+          <text className="rl-note" x="0" y="-5" fontSize="9.5" fontFamily="var(--font-martian)" fill="var(--muted)">{t.labels.cc}</text>
+          <SubwayCar x={0} />
+          <line x1={CAR_W} x2={CAR_W + 4} y1={CAR_H - 8} y2={CAR_H - 8} stroke="var(--ink)" strokeWidth="2" />
+          <SubwayCar x={CAR_W + 4} front />
         </g>
         {p?.source === "CC" && ripple < 1 && (
           <circle cx={p.from.x} cy={p.from.y} r={6 + ripple * 26} fill="none" stroke="var(--ink)" strokeOpacity={1 - ripple} />
         )}
 
         {/* zone controller */}
-        <rect x={ZC.x - 22} y={ZC.y - 14} width="56" height="28" rx="4" fill="var(--sheet)" stroke="var(--ink-2)" strokeDasharray="4 2" />
-        <text className="rl-label" x={ZC.x - 10} y={ZC.y + 5} fontSize="12" fontFamily="var(--font-martian)" fill="var(--ink-2)">ZC</text>
+        <rect x={ZC.x - 30} y={ZC.y - 15} width="60" height="30" rx="4" fill="var(--sheet)" stroke="var(--ink-2)" strokeDasharray="4 2" />
+        <text className="rl-label" x={ZC.x} y={ZC.y + 4} textAnchor="middle" fontSize="12" fontWeight="600" fontFamily="var(--font-martian)" fill="var(--ink-2)">ZC</text>
+        <text className="rl-note" x={ZC.x} y={ZC.y + 30} textAnchor="middle" fontSize="9.5" fontFamily="var(--font-martian)" fill="var(--muted)">{t.labels.zc}</text>
 
         {/* links to the CRG */}
-        <path d={`M${ZC.x - 22},${ZC.y} C${ZC.x - 120},${ZC.y} ${CRG_IN.x + 60},${CRG.y - 30} ${CRG_IN.x},${CRG.y}`} fill="none" stroke="var(--line-2)" />
+        <path d={`M${ZC.x - 30},${ZC.y} C${ZC.x - 130},${ZC.y} ${CRG_IN.x + 60},${CRG.y - 30} ${CRG_IN.x},${CRG.y}`} fill="none" stroke="var(--line-2)" />
         {MASTS.map((m) => (
           <path key={m} d={`M${m},${TRACK_Y + 4} C${m},${TRACK_Y + 50} ${CRG_IN.x},${CRG.y - 40} ${CRG_IN.x},${CRG.y}`} fill="none" stroke="var(--line-2)" />
         ))}
@@ -176,13 +200,20 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
         {/* CRG: the real software under test */}
         <rect x={CRG.x} y={CRG.y} width={CRG.w} height={CRG.h} rx="5" fill="var(--ink)" />
         <text className="rl-title" x={CRG.x + 12} y={CRG.y + 18} fontSize="13" fontWeight="600" fontFamily="var(--font-instrument)" fill="var(--ground)">CRG</text>
-        <text className="rl-sub" x={CRG.x + 12} y={CRG.y + 33} fontSize="10" fontFamily="var(--font-martian)" fill="#b9bec8">{t.crgSub}</text>
+        <text className="rl-sub" x={CRG.x + 12} y={CRG.y + 33} fontSize="10" fontFamily="var(--font-martian)" fill="#d9dde3">{t.labels.crg}</text>
+        <text className="rl-sub" x={CRG.x + 12} y={CRG.y + 46} fontSize="10" fontFamily="var(--font-martian)" fill="#b9bec8">{t.crgSub}</text>
         {verified && (
           <circle cx={CRG.x + CRG.w - 14} cy={CRG.y + 14} r="4" fill="var(--accent)" />
         )}
 
         {dot && <circle cx={dot.x} cy={dot.y} r="5" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.5" />}
       </svg>
+      {steam && (
+        <pre aria-hidden className="sl-steam pointer-events-none absolute left-0 font-mono text-[9px] leading-[1.05] text-ink sm:text-[11px]">
+          {STEAM_LOCO}
+        </pre>
+      )}
+      </div>
 
       {/* The frame, byte by byte */}
       <div className="border-t border-line px-4 pt-4 pb-3">
@@ -276,3 +307,43 @@ const ByteStrip = memo(function ByteStrip({ frame, hover, shown, verified, label
     </div>
   );
 });
+
+/** One subway car in profile: windows, doors with their own windows, wheels; the front car carries the line's badge. */
+function SubwayCar({ x, front = false }: { x: number; front?: boolean }) {
+  const win = "var(--ink-2)";
+  return (
+    <g transform={`translate(${x},0)`}>
+      <rect width={CAR_W} height={CAR_H} rx="6" fill="var(--sheet)" stroke="var(--ink)" strokeWidth="1.4" strokeDasharray="5 2" />
+      {[6, 28].map((wx) => (
+        <rect key={wx} x={wx} y="7" width="9" height="8" rx="1" fill={win} fillOpacity="0.55" />
+      ))}
+      {!front && <rect x="50" y="7" width="9" height="8" rx="1" fill={win} fillOpacity="0.55" />}
+      {[17, 39].map((dx) => (
+        <g key={dx}>
+          <rect x={dx} y="5" width="9" height="23" rx="1" fill="none" stroke={win} />
+          <rect x={dx + 2} y="8" width="5" height="7" fill={win} fillOpacity="0.4" />
+        </g>
+      ))}
+      {front && (
+        <>
+          {/* the round line badge, as on New York's trains */}
+          <circle cx="56" cy="11" r="6" fill="var(--ink)" />
+          <text x="56" y="14" textAnchor="middle" fontSize="8.5" fontWeight="700" fontFamily="var(--font-instrument)" fill="var(--ground)">G</text>
+          <rect x={CAR_W - 4} y="21" width="3" height="4" fill="var(--accent)" />
+        </>
+      )}
+      {[10, 21, 45, 56].map((wx) => (
+        <circle key={wx} cx={wx} cy={CAR_H + 2.5} r="2.6" fill="var(--sheet)" stroke="var(--ink)" strokeWidth="1.2" />
+      ))}
+    </g>
+  );
+}
+
+/** An original little steam locomotive for the `sl` wink (not the one from the sl program). */
+const STEAM_LOCO = String.raw`          (@@) (  ) (@)
+         (   )
+     ___  ||   ______
+ ___|___|_||__|  []  |
+|          |  |      |
+|__________|__|______|
+ (O) (O) (O)   (O)(O)`;
