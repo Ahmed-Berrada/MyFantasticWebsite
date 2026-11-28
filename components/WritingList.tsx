@@ -32,7 +32,7 @@ export function NoteList({ notes, t, lang, heading = "h3" }: { notes: Note[]; t:
 }
 
 /**
- * The home page's writing section: compact, one line per note (title and date), newest first, so it shows that
+ * The home page's writing section: compact, one line per note (title and reading time), newest first, so it shows that
  * the work goes on without taking a screen. Summaries live on /writing.
  */
 export default function WritingList({ notes, t, lang }: { notes: Note[]; t: Dict["writing"]; lang: Lang }) {
@@ -59,7 +59,9 @@ export default function WritingList({ notes, t, lang }: { notes: Note[]; t: Dict
                 className="group grid gap-1 py-4 transition-colors duration-200 hover:bg-sunken sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6 md:-mx-3 md:px-3"
               >
                 <span className="font-display text-xl leading-snug font-medium group-hover:underline group-hover:decoration-line-2 group-hover:underline-offset-4">{n.title}</span>
-                <span className="text-sm text-muted tabular">{formatDate(n.date, lang)}</span>
+                <span className="text-sm text-muted tabular">
+                  {n.minutes} {t.minutes}
+                </span>
               </Link>
             </li>
           ))}
