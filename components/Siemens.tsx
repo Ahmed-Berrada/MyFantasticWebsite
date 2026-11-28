@@ -14,7 +14,7 @@ export default function Siemens({ t, lang }: { t: Dict["siemens"]; lang: Lang })
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:gap-14 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div>
           <p className="text-ink-2">{t.since}</p>
-          <h2 className="mt-4 font-display text-[clamp(44px,6vw,84px)] leading-[0.92] font-semibold tracking-[-0.015em] [font-variation-settings:'wdth'_88]">{t.title}</h2>
+          <h2 className="mt-4 font-display text-[clamp(38px,4.5vw,64px)] leading-[0.95] font-semibold tracking-[-0.015em]">{t.title}</h2>
           <p className="mt-3 text-lg text-ink-2">{t.subtitle}</p>
           <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-pretty md:mt-8 md:text-xl">{t.lede}</p>
           <p className="mt-8">
