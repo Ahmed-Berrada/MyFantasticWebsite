@@ -81,7 +81,7 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
     };
 
     /** Station names sit in a gutter on the right; trains are drawn left of it. */
-    const gutter = () => Math.round(Math.min(132, Math.max(84, width * 0.28)));
+    const gutter = () => Math.round(Math.min(156, Math.max(84, width * 0.3)));
     const plotR = () => width - gutter();
     const pxPerS = () => Math.max(0.55, plotR() / 1300);
     const xOf = (t: number) => plotR() - (s.now - t) * pxPerS() - 12;
@@ -140,7 +140,8 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
         ctx.moveTo(x, top - (isFive ? 10 : 5));
         ctx.lineTo(x, top);
         ctx.stroke();
-        if (isFive && x + 4 + ctx.measureText("00:00").width < R) ctx.fillText(clock(t).slice(0, 5), x + 4, top - 12);
+        // Stop short of the "now" band (12 px before the gutter), which would cover the end of the label.
+        if (isFive && x + 4 + ctx.measureText("00:00").width < R - 12) ctx.fillText(clock(t).slice(0, 5), x + 4, top - 12);
       }
 
       // Pointer time and the train nearest to it
@@ -248,7 +249,9 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       const last = stationRows.length - 1;
       const order = [highlight, 0, last, ...stationRows.map((_, i) => i)].filter((i, k, a) => i >= 0 && a.indexOf(i) === k);
       const shown: number[] = [];
-      for (const i of order) if (shown.every((j) => Math.abs(stationRows[i] - stationRows[j]) >= 12)) shown.push(i);
+      // On a narrow canvas, fewer names with more air between them (about six).
+      const minGap = width < 420 ? 28 : 12;
+      for (const i of order) if (shown.every((j) => Math.abs(stationRows[i] - stationRows[j]) >= minGap)) shown.push(i);
       stationRows.forEach((py, i) => {
         if (!shown.includes(i)) return;
         let name = names[i] ?? String(i + 1);

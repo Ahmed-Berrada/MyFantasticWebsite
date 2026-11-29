@@ -1,6 +1,5 @@
 import Link from "next/link";
 import LiveOrderBook from "./LiveOrderBook";
-import AiPlaceholder from "./AiPlaceholder";
 import PhoneReveal from "./PhoneReveal";
 import { localPath } from "@/src/lib/seo";
 import type { Dict } from "@/src/content";
@@ -71,7 +70,7 @@ export default function Work({ t, lang }: { t: Dict["work"]; lang: Lang }) {
     <section id="work" className="border-t border-line-2 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] lg:items-end lg:gap-24">
-          <h2 className="font-display text-[clamp(44px,6.5vw,92px)] leading-[0.92] font-semibold tracking-[-0.02em]">{t.title}</h2>
+          <h2 className="font-display text-[clamp(38px,4.5vw,64px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
           <p className="text-xl leading-relaxed text-pretty text-ink-2">{t.lede}</p>
         </div>
 
@@ -92,14 +91,6 @@ export default function Work({ t, lang }: { t: Dict["work"]; lang: Lang }) {
           </PhoneReveal>
         </Project>
 
-        {/* The AI project, while it is being built: what it is and when it lands, beside a quiet animation. */}
-        <article className="mt-12 grid gap-8 border-t border-line pt-10 md:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-20">
-          <div>
-            <h3 className="font-display text-4xl leading-tight font-medium tracking-tight md:text-5xl">{t.ai.title}</h3>
-            <p className="mt-3 max-w-[36rem] text-lg leading-relaxed text-ink-2 text-pretty">{t.ai.plain}</p>
-          </div>
-          <AiPlaceholder header={t.ai.header} status={t.ai.status} aria={t.ai.aria} />
-        </article>
       </div>
     </section>
   );

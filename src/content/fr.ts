@@ -32,11 +32,12 @@ export const fr: Dict = {
   hero: {
     name: "Ahmed Berrada",
     role: "Ingénieur logiciel & IA. Je construis des systèmes qui doivent fonctionner, de la signalisation du métro de New York aux moteurs de trading.",
-    open: "Disponible pour un CDI à Paris à partir de septembre 2027.",
-    status: "Élève-ingénieur en dernière année à l'ESIEA et alternant ingénieur logiciel chez Siemens Mobility.",
+    open: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
+    status: "Élève-ingénieur en dernière année à l'ESIEA, majeure intelligence artificielle, et alternant ingénieur logiciel chez Siemens Mobility. Français, anglais et arabe.",
+    proof: "Chez Siemens Mobility, j'ai construit l'outil qui teste le logiciel radio du métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
     thesis: ["D'abord juste.", "Ensuite rapide."],
     email: "M'écrire",
-    cv: "Télécharger le CV",
+    cv: "CV (PDF)",
     linkedin: "LinkedIn",
     cvOther: "CV in English",
     graph: {
@@ -55,7 +56,7 @@ export const fr: Dict = {
     since: "Depuis septembre 2025, alternance jusqu'en août 2027",
     title: "Siemens Mobility",
     subtitle: "Ingénieur logiciel. Châtillon, France.",
-    lede: "New York City Transit fait passer sa ligne de métro Crosstown au contrôle des trains par radio (CBTC) sur 5G. Siemens Mobility fournit la passerelle radio entre les trains et la voie, logiciel critique de sécurité selon CENELEC EN 50128, ainsi que les équipements radio embarqués et le système de supervision des trains. Je développe ce qui sert à tester la passerelle.",
+    lede: "New York fait passer sa ligne de métro Crosstown à des trains pilotés par radio (CBTC), sur 5G. Siemens Mobility fournit la passerelle radio entre les trains et la voie : un logiciel de sécurité, qu'il faut prouver juste avant qu'un train roule avec. Je construis l'outil qui le teste.",
     pathLabel: "Ce que j'ai construit, dans l'ordre",
     path: [
       { when: "sept. 2025", text: "Arrivée chez Siemens Mobility à Châtillon en alternance. Il n'y avait ni banc de test ni outil sur lequel s'appuyer." },
@@ -69,8 +70,9 @@ export const fr: Dict = {
       title: "liaison radio",
       titleLong: " / CRG sous test",
       simulated: "pointillés = simulé",
-      aria: "Train, passerelles radio et contrôleur de zone simulés, qui envoient des messages radio au logiciel CRG sous test.",
+      aria: "Une rame de métro simulée de deux voitures, des radios de voie et un contrôleur de zone qui envoient des messages radio à la passerelle radio (CRG) sous test.",
       crgSub: "sous test",
+      labels: { cc: "calculateur embarqué", wrg: "radio de voie", zc: "contrôleur de zone", crg: "passerelle radio" },
       status: "{source} vers CRG, {meaning}, seq {seq}, {n} o de charge utile, crc {crc} {state}",
       verified: "vérifié",
       pending: "…",
@@ -108,17 +110,10 @@ export const fr: Dict = {
         "Le benchmark du moteur Java est la prochaine phase, volontairement : la justesse d'abord.",
         "Il a commencé comme un prototype C++, aujourd'hui archivé, mesuré à 149 ns de médiane par opération sur un portable.",
       ],
-      demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet. Appuyez sur lancer.",
+      demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet.",
       repo: "Order_Book sur GitHub",
       prototype: "Prototype C++ sur GitHub",
       show: "Voir le carnet d'ordres en direct",
-    },
-    ai: {
-      title: "Projet IA",
-      plain: "En construction. Il arrive ici avec son code, ce qu'il fait et ce qu'il a mesuré, dès qu'il sera livré.",
-      header: "projet ia",
-      status: "en cours",
-      aria: "Un réseau animé que traversent des signaux : un espace réservé pendant que le projet IA se construit.",
     },
     pricer: {
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",
@@ -181,7 +176,7 @@ export const fr: Dict = {
     title: "Parcours",
     educationTitle: "Formation",
     education:
-      "ESIEA, diplôme d'ingénieur (grade de master), informatique, spécialisation intelligence artificielle, 2022 à 2027. Cours : mathématiques (probabilités, statistiques, optimisation), algorithmique, développement logiciel, architecture.",
+      "ESIEA, diplôme d'ingénieur (grade de master), informatique, majeure intelligence artificielle, 2022 à 2027. Cours : mathématiques (probabilités, statistiques, optimisation), algorithmique, développement logiciel, architecture.",
     toolsTitle: "Outils",
     tools: [
       { label: "Programmation", value: "C++, Java, Python, SQL, Bash" },
@@ -207,7 +202,7 @@ export const fr: Dict = {
   },
   contact: {
     title: "Vous recrutez pour septembre 2027 ?",
-    lede: "Je cherche un CDI d'ingénieur logiciel à Paris à partir de septembre 2027 : logiciel critique ou embarqué, outillage de test et de validation, infrastructure backend, ou systèmes basse latence et de trading. Disponible dès maintenant pour des entretiens, en français ou en anglais.",
+    lede: "Je cherche un CDI à partir de septembre 2027, à Paris ou à l'étranger avec parrainage de visa : systèmes basse latence et de trading, infrastructure IA et ML, logiciel critique et outillage de test, ou conseil technologique et rôles produit proches de l'ingénierie. Disponible dès maintenant pour des entretiens, en français ou en anglais.",
     copy: "Copier",
     copied: "Copié",
     linkedin: "LinkedIn",
@@ -217,7 +212,7 @@ export const fr: Dict = {
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Disponible pour un CDI à Paris à partir de septembre 2027.",
+    status: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
     live: "Le graphique de circulation, la liaison radio, le carnet d'ordres et le pricer de ce site tournent en direct dans votre navigateur.",
   },
   notFound: {

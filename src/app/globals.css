@@ -104,7 +104,8 @@ body::after {
   font-size: 12px;
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 100ms ease;
 }
-.demo-button:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.demo-button:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.demo-button-quiet:hover { background: var(--sunken); color: var(--ink); border-color: var(--ink); }
 .demo-button:active { transform: scale(0.97); }
 .demo-button-quiet { background: transparent; color: var(--ink-2); border-color: var(--line-2); }
 @media (pointer: coarse) { .demo-button { min-height: 2.75rem; } }
@@ -134,10 +135,14 @@ body::after {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Radio scene labels: the 640-unit-wide scene is drawn at about half size on phones, so its text is scaled up
-   to stay near 10 px on screen. */
-@media (max-width: 639px) {
-  .radio-scene .rl-label { font-size: 18px; }
-  .radio-scene .rl-title { font-size: 20px; }
-  .radio-scene .rl-sub { font-size: 13px; }
+/* The sl wink: a steam locomotive crossing the radio scene once, right to left, like the sl command. */
+.sl-steam {
+  /* the wheels sit on the track line, at 98 of the scene's 240 units */
+  top: calc(98 / 240 * 100% - 7 * 1.05em + 0.2em);
+  white-space: pre;
+  animation: sl-cross 5.2s linear both;
+}
+@keyframes sl-cross {
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(-110%); }
 }

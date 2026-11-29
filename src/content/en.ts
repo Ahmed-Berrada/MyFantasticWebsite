@@ -34,11 +34,12 @@ export const en = {
   hero: {
     name: "Ahmed Berrada",
     role: "Software & AI engineer. I build systems that have to work, from New York's subway signalling to trading engines.",
-    open: "Open to a CDI in Paris from September 2027.",
-    status: "Final-year engineering student at ESIEA and apprentice software engineer at Siemens Mobility.",
+    open: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
+    status: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility. French, English and Arabic.",
+    proof: "At Siemens Mobility I built the tool that tests the radio software of New York's subway. The teams in France and India use it today.",
     thesis: ["Right first.", "Then fast."],
     email: "Email me",
-    cv: "Download CV",
+    cv: "CV (PDF)",
     linkedin: "LinkedIn",
     cvOther: "CV en français",
     graph: {
@@ -57,7 +58,7 @@ export const en = {
     since: "Since September 2025, apprenticeship until August 2027",
     title: "Siemens Mobility",
     subtitle: "Software engineer. Châtillon, France.",
-    lede: "New York City Transit is moving its Crosstown subway line to radio-based train control (CBTC) over 5G. Siemens Mobility supplies the radio gateway between the trains and the trackside, safety-critical software under CENELEC EN 50128, with the onboard radio equipment and the train supervision system. I build what the gateway is tested with.",
+    lede: "New York is moving its Crosstown subway line to trains controlled by radio (CBTC), over 5G. Siemens Mobility supplies the radio gateway between the trains and the track: safety-critical software that has to be proven right before a train runs on it. I build the tool that tests it.",
     pathLabel: "What I built, in order",
     path: [
       { when: "Sep 2025", text: "Joined Siemens Mobility in Châtillon as an apprentice. There was no test bench and no tool to start from." },
@@ -71,8 +72,9 @@ export const en = {
       title: "radio link",
       titleLong: " / CRG under test",
       simulated: "dashed = simulated",
-      aria: "Simulated train, radio gateways and zone controller sending radio messages to the CRG software under test.",
+      aria: "A simulated two-car subway train, trackside radios and a zone controller sending radio messages to the radio gateway (CRG) under test.",
       crgSub: "under test",
+      labels: { cc: "onboard computer", wrg: "trackside radio", zc: "zone controller", crg: "radio gateway" },
       status: "{source} to CRG, {meaning}, seq {seq}, {n} B payload, crc {crc} {state}",
       verified: "verified",
       pending: "…",
@@ -110,17 +112,10 @@ export const en = {
         "Benchmarking the Java engine is the next phase, on purpose: correctness came first.",
         "It started as a C++ prototype, now archived, measured at a 149 ns median per operation on a laptop.",
       ],
-      demo: "A TypeScript port of the prototype's structure, running in this tab. Press run.",
+      demo: "A TypeScript port of the prototype's structure, running in this tab.",
       repo: "Order_Book on GitHub",
       prototype: "C++ prototype on GitHub",
       show: "Show the live order book",
-    },
-    ai: {
-      title: "AI project",
-      plain: "Building now. It lands here with its code, what it does and what it measured, as soon as it ships.",
-      header: "ai project",
-      status: "in progress",
-      aria: "An animated network with signals moving through it: a placeholder while the AI project is being built.",
     },
     pricer: {
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",
@@ -183,7 +178,7 @@ export const en = {
     title: "Background",
     educationTitle: "Education",
     education:
-      "ESIEA, engineering degree (Master's level), computer science, artificial intelligence track, 2022 to 2027. Coursework: mathematics (probability, statistics, optimisation), algorithms, software development, architecture.",
+      "ESIEA, engineering degree (Master's level), computer science, artificial intelligence major, 2022 to 2027. Coursework: mathematics (probability, statistics, optimisation), algorithms, software development, architecture.",
     toolsTitle: "Tools",
     tools: [
       { label: "Programming", value: "C++, Java, Python, SQL, Bash" },
@@ -209,7 +204,7 @@ export const en = {
   },
   contact: {
     title: "Hiring for September 2027?",
-    lede: "I am looking for a permanent software engineering role (CDI) in Paris from September 2027: critical or embedded software, test and validation tooling, backend infrastructure, or low-latency and trading systems. Available for interviews now, in French or English.",
+    lede: "I am looking for a permanent role from September 2027, in Paris or abroad with visa sponsorship: low-latency and trading systems, AI and ML infrastructure, critical software and test tooling, or technology consulting and product roles close to engineering. Available for interviews now, in French or English.",
     copy: "Copy",
     copied: "Copied",
     linkedin: "LinkedIn",
@@ -219,7 +214,7 @@ export const en = {
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Open to a CDI in Paris from September 2027.",
+    status: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
     live: "The train graph, radio link, order book and pricer on this site run live in your browser.",
   },
   notFound: {

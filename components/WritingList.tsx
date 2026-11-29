@@ -32,7 +32,7 @@ export function NoteList({ notes, t, lang, heading = "h3" }: { notes: Note[]; t:
 }
 
 /**
- * The home page's writing section: compact, one line per note (title and date), newest first, so it shows that
+ * The home page's writing section: compact, one line per note (title and reading time), newest first, so it shows that
  * the work goes on without taking a screen. Summaries live on /writing.
  */
 export default function WritingList({ notes, t, lang }: { notes: Note[]; t: Dict["writing"]; lang: Lang }) {
@@ -40,7 +40,7 @@ export default function WritingList({ notes, t, lang }: { notes: Note[]; t: Dict
     <section id="writing" className="border-t border-line-2 py-14 md:py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
         <div>
-          <h2 className="font-display text-[clamp(40px,5vw,68px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
+          <h2 className="font-display text-[clamp(38px,4.5vw,64px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
           <p className="mt-5 hidden max-w-[26rem] text-lg leading-relaxed text-pretty text-ink-2 md:block">{t.lede}</p>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <Link href={localPath(lang, "/writing")} className="link link-tap font-medium">
@@ -59,7 +59,9 @@ export default function WritingList({ notes, t, lang }: { notes: Note[]; t: Dict
                 className="group grid gap-1 py-4 transition-colors duration-200 hover:bg-sunken sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6 md:-mx-3 md:px-3"
               >
                 <span className="font-display text-xl leading-snug font-medium group-hover:underline group-hover:decoration-line-2 group-hover:underline-offset-4">{n.title}</span>
-                <span className="text-sm text-muted tabular">{formatDate(n.date, lang)}</span>
+                <span className="text-sm text-muted tabular">
+                  {n.minutes} {t.minutes}
+                </span>
               </Link>
             </li>
           ))}

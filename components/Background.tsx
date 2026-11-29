@@ -15,7 +15,7 @@ export default function Background({ t }: { t: Dict["background"] }) {
   return (
     <section id="background" className="border-t border-line-2 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <h2 className="mb-10 font-display text-[clamp(40px,5vw,68px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
+        <h2 className="mb-10 font-display text-[clamp(38px,4.5vw,64px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
         <MetroMap stops={t.stops} lines={t.lines} label={t.metroLabel} />
         <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-[1fr_1.4fr_0.8fr] lg:gap-12">
           <Block title={t.educationTitle}>
