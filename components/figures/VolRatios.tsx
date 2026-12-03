@@ -50,11 +50,11 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
         const title = fill(t.table, { horizon: t.horizons[h], n: fmtInt(n, lang) });
         return (
           <div key={h} className="scroll-x mt-6 overflow-x-auto first-of-type:mt-0" tabIndex={0} role="region" aria-label={title}>
-            <table className="w-full min-w-[340px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[340px] table-fixed border-collapse text-left text-sm">
               <caption className="pb-2 text-left font-medium">{title}</caption>
               <thead>
                 <tr className="border-b border-line-2">
-                  <th className="py-2 pr-3 font-medium text-ink-2">{t.model}</th>
+                  <th className="w-[30%] py-2 pr-3 font-medium text-ink-2">{t.model}</th>
                   {g.assets.map((a) => (
                     <th key={a} className="px-2 py-2 font-medium text-ink-2">
                       {a}
