@@ -8,8 +8,8 @@
   best-paid roles (finance first, then AI and maths). Siemens Mobility is the flagship story; the slogan
   "Right first. Then fast." is a subtitle.
 - Home page, in this order: Hero (name largest, role, CDI line, Email / CV / LinkedIn, Crosstown graph) -> Siemens
-  (project + dated path) -> Work (Order Book; the AI project returns only once shipped) -> Writing (compact list) -> Background (two-line
-  metro map + education, tools, languages) -> Contact. Only two interactive pieces on it: the hero graph and the
+  (project + dated path) -> Work (Order Book, VolArena) -> Writing (compact list) -> Background (two-line
+  metro map + education, tools, languages) -> Contact. Only two interactive pieces on it (the VolArena figure is static): the hero graph and the
   order-book demo (behind a button on phones). Every number appears once per depth: once on the home page, then in
   detail in the case study. Keep it short: about 4,800 px on desktop, about 8 phone screens today.
 - Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, vitest. Deployed on Vercel.
@@ -41,8 +41,11 @@
 - The C++ prototype pools its orders but is not allocation-free (id map, new levels, trade vectors): never claim
   "no allocation" for it. Name the benchmark's limits rather than hide them.
 - No invented testimonials, logos or client claims. The AWS certificate and the `/consulting` page are deliberately not on the site.
-- Projects shown: Order Book (Java engine leads, the archived C++ prototype in one line). The AI project gets a card
-  and a case study only once it ships, after a GitHub audit; no placeholder. The GPU pricer
+- Projects shown: Order Book (Java engine leads, the archived C++ prototype in one line), then VolArena (live,
+  pre-registered volatility-forecasting benchmark). VolArena's figures come from `src/content/bench/volarena-v1.json`, a
+  copy of the repo's frozen `docs/findings.json` (commit in `volarena.ts`): always call them backtest, descriptive; never
+  "beats" without "in backtest"; the confirmatory test is the live one (first look 2027-02-27). Any further AI project
+  gets a card only once it ships, after a GitHub audit; no placeholder. The GPU pricer
   lives only in its note. The market data pipeline was removed (not hosted); its URLs redirect (307) to `#work`.
 - Case studies and notes end with `PageEnd` (next page, email, CV). Errors render `ErrorPage` per language; the 404 sits
   inside `SiteShell`.
