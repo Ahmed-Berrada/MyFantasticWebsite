@@ -7,12 +7,12 @@ export const casesFr: CaseStudy[] = [
     title: "Order Book : un moteur d'appariement, du prototype C++ à la plateforme",
     plain: "Un moteur d'appariement construit deux fois : en C++ pour mesurer sa vitesse, puis en Java 21, qui journalise chaque ordre et survit à un crash.",
     stack: "Prototype C++17 ; Java 21, Spring Boot, QuickFIX/J, FIX 4.4",
-    status: "Prototype C++ : mesuré, puis archivé. Moteur Java : phases 0 à 3 terminées, phase 4 en cours, pas de chiffres de performance avant la phase 6.",
+    status: "Prototype C++ : mesuré, puis archivé. Moteur Java : phases 0 à 4 et 10 terminées, 5 à 9 en cours, mesuré avec JMH et des tests de charge en boucle ouverte.",
     repos: [
       { label: "Order_Book sur GitHub", href: "https://github.com/Ahmed-Berrada/Order_Book" },
       { label: "Prototype C++ (lob-engine, archivé)", href: "https://github.com/Ahmed-Berrada/lob-engine" },
     ],
-    updated: "2026-11-27",
+    updated: "2026-12-03",
     sections: [
       {
         id: "problem",
@@ -46,15 +46,15 @@ export const casesFr: CaseStudy[] = [
           { t: "figure", id: "order-path" },
           {
             t: "p",
-            text: "Chaque commande est ajoutée au journal de l'instrument (trames protégées par CRC, synchronisées sur disque à chaque commande par défaut) puis traitée par le thread écrivain unique. L'appariement renvoie des événements. Les rapports d'exécution, les données de marché et la copie de contrôle (drop copy) sont construits à partir de ces événements, et le même journal sert à la reprise après crash, à l'audit et au rejeu.",
+            text: "Chaque commande est ajoutée au journal de l'instrument (trames protégées par CRC, écrites sur disque avant que la commande soit acquittée ; les commandes qui attendent ensemble partagent une seule écriture forcée, ce qu'on appelle le group commit) puis traitée par le thread écrivain unique. L'appariement renvoie des événements. Les rapports d'exécution, les données de marché et la copie de contrôle (drop copy) sont construits à partir de ces événements, et le même journal sert à la reprise après crash, à l'audit et au rejeu.",
           },
           {
             t: "p",
-            text: "Interfaces : entrée d'ordres FIX 4.4 avec une drop copy pour les systèmes de risque, une API REST décrite en OpenAPI, un flux de données de marché de niveau 2 en WebSocket et un flux binaire séquencé avec retransmission.",
+            text: "Interfaces : entrée d'ordres FIX 4.4 avec une drop copy pour les systèmes de risque, une API REST décrite en OpenAPI, un flux de données de marché de niveau 2 en WebSocket et un flux binaire séquencé avec retransmission. Les membres, les limites pré-négociation et un coupe-circuit (kill switch) sont placés devant les carnets, et une réplique de secours reçoit chaque commande de façon synchrone, avec une bascule manuelle et isolée (fencing).",
           },
           {
             t: "p",
-            text: "Volontairement simple d'abord : l'annulation est en O(n) dans un niveau de prix et les côtés du carnet sont des `TreeMap`. Les deux seront mesurés avec JMH avant d'être optimisés.",
+            text: "Mesurer avant d'optimiser. La première version rangeait chaque niveau de prix dans un tableau : une annulation parcourait le niveau. JMH a montré le coût croître avec le niveau, jusqu'à 2 015 ns à 10 000 ordres ; une file chaînée l'a ramené à 150 ns.",
           },
           { t: "h", text: "Le prototype, en C++" },
           {
@@ -96,11 +96,31 @@ export const casesFr: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "La CI est au vert sur main (GitHub Actions exécute `./mvnw verify`). Le dépôt définit aussi un profil de tests de mutation (PIT, avec un seuil de 80 % sur chaque module du moteur). Il est lancé à la demande, pas en CI : je ne cite donc aucun score.",
+            text: "La CI est au vert sur main. En plus de `./mvnw verify`, un job de tests de mutation (PIT) fait échouer le build si le score d'un module du moteur passe sous 80 %.",
+          },
+          { t: "h", text: "Vitesse : le moteur Java" },
+          {
+            t: "table",
+            head: ["Chemin, un instrument", "Commandes par seconde", "p50", "p99"],
+            rows: [
+              ["Appariement seul", "2 200 000", "191 ns", "1,8 µs"],
+              ["Avec le journal, mis en tampon par l'OS", "500 000", "1,5 µs", "4,4 µs"],
+              ["Chaque commande forcée sur disque, un client", "5 900", "160 µs", "322 µs"],
+              ["Group commit, 64 clients en attente", "63 797", "933 µs", "2,1 ms"],
+            ],
+            note: "Source : docs/performance.md du dépôt. Un Xeon cloud partagé à 4 vCPU, OpenJDK 21, sans épinglage. Boucles fermées : temps de service, pas latence sous un débit d'arrivée donné. Les barres d'erreur de JMH vont de 10 à 40 % : ce sont des ordres de grandeur.",
           },
           {
             t: "p",
-            text: "Le moteur Java n'a pas encore de chiffres de performance : les micro-benchmarks JMH et le chemin critique sans allocation sont la phase 6. Tous les chiffres ci-dessous sont ceux du prototype C++ et ne disent rien du code Java.",
+            text: "Ce qu'ils disent : l'appariement n'est pas le goulot, la durabilité l'est. Forcer chaque commande sur disque plafonne un instrument vers 6 000 commandes par seconde, quelle que soit la charge. Le group commit, désormais par défaut, lève ce plafond sous charge : environ 11 fois le débit à 64 clients, chaque commande acquittée restant sur disque.",
+          },
+          {
+            t: "p",
+            text: "De bout en bout, un client en boucle ouverte qui compte chaque blocage (sans omission coordonnée) fait passer environ 12 000 requêtes FIX par seconde avec un p99 sous 0,1 s, contre environ 3 000 en REST, client et marché partageant les mêmes 4 vCPU. Au-delà, le thread de l'instrument sature et le marché refuse les nouveaux ordres avec `OVERLOADED` au lieu de laisser la latence croître sans limite.",
+          },
+          {
+            t: "p",
+            text: "Tous les chiffres ci-dessous sont ceux du prototype C++ et ne disent rien du code Java.",
           },
           { t: "h", text: "Vitesse : le prototype C++" },
           {
@@ -183,8 +203,8 @@ export const casesFr: CaseStudy[] = [
           {
             t: "list",
             items: [
-              "Phase 4 : prévention de l'auto-appariement, enchères, phases de négociation et coupe-circuits.",
-              "Phase 6 : micro-benchmarks JMH, chemin critique sans allocation et latence publiée pour le moteur Java, avec sa méthodologie, sur un cœur isolé, avec l'histogramme complet de chaque exécution.",
+              "Terminer les phases 5 à 9 : le reste du risque pré-négociation, les preuves réglementaires (alertes de surveillance), la sécurité et l'exploitation.",
+              "Relancer les benchmarks sur une machine aux cœurs stables et épinglés, puis comparer les ramasse-miettes (G1, ZGC, Shenandoah) sous le test de charge de bout en bout.",
               "Reprendre la leçon du prototype : prédimensionner la table d'identifiants du moteur Java, et mesurer le coût en mémoire face au gain de latence.",
             ],
           },

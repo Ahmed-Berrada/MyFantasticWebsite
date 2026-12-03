@@ -10,12 +10,12 @@ export const casesEn: CaseStudy[] = [
     title: "Order Book: a matching engine, from C++ prototype to venue core",
     plain: "A matching engine built twice: in C++ to learn how fast a book can match, then in Java 21 as a venue core that journals every order and survives a crash.",
     stack: "C++17 prototype; Java 21, Spring Boot, QuickFIX/J, FIX 4.4",
-    status: "C++ prototype: measured, then archived. Java engine: phases 0 to 3 complete, phase 4 in progress, no performance numbers until phase 6.",
+    status: "C++ prototype: measured, then archived. Java engine: phases 0 to 4 and 10 complete, 5 to 9 in progress, measured with JMH and open-loop load tests.",
     repos: [
       { label: "Order_Book on GitHub", href: "https://github.com/Ahmed-Berrada/Order_Book" },
       { label: "C++ prototype (lob-engine, archived)", href: "https://github.com/Ahmed-Berrada/lob-engine" },
     ],
-    updated: "2026-11-27",
+    updated: "2026-12-03",
     sections: [
       {
         id: "problem",
@@ -49,15 +49,15 @@ export const casesEn: CaseStudy[] = [
           { t: "figure", id: "order-path" },
           {
             t: "p",
-            text: "Each command is appended to the instrument's journal (CRC-framed, synced to disk per command by default) and then processed by the single writer thread. Matching returns events. Execution reports, market data and the drop copy are built from those events, and the same journal serves crash recovery, audit and replay.",
+            text: "Each command is appended to the instrument's journal (CRC-framed, flushed to disk before the command is acknowledged; commands that queue together share one flush, which is called group commit) and then processed by the single writer thread. Matching returns events. Execution reports, market data and the drop copy are built from those events, and the same journal serves crash recovery, audit and replay.",
           },
           {
             t: "p",
-            text: "Interfaces: FIX 4.4 order entry with a drop copy for risk systems, a REST API described with OpenAPI, a level-2 market data feed over WebSocket and a sequenced binary feed with retransmission.",
+            text: "Interfaces: FIX 4.4 order entry with a drop copy for risk systems, a REST API described with OpenAPI, a level-2 market data feed over WebSocket and a sequenced binary feed with retransmission. Members, pre-trade limits and a kill switch sit in front of the books, and a standby replica receives every command synchronously, with manual, fenced failover.",
           },
           {
             t: "p",
-            text: "Deliberately simple first: cancel is O(n) inside a price level and the book sides are `TreeMap` instances. Both are to be measured with JMH before being optimised.",
+            text: "Measured before optimised. The first version kept each price level in an array, so a cancel scanned the level. JMH showed the cost growing with the level, to 2,015 ns at 10,000 orders; a linked queue brought it to 150 ns.",
           },
           { t: "h", text: "The prototype, in C++" },
           {
@@ -99,11 +99,31 @@ export const casesEn: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "CI is green on main (GitHub Actions runs `./mvnw verify`). The repository also defines a mutation-testing profile (PIT, with an 80% threshold on every engine module). It is run on demand, not in CI, so I do not quote a score.",
+            text: "CI is green on main. Besides `./mvnw verify`, a mutation-testing job (PIT) fails the build if any engine module's score drops below 80%.",
+          },
+          { t: "h", text: "Speed: the Java engine" },
+          {
+            t: "table",
+            head: ["Path, one instrument", "Commands per second", "p50", "p99"],
+            rows: [
+              ["Matching only", "2,200,000", "191 ns", "1.8 µs"],
+              ["With the journal, buffered by the OS", "500,000", "1.5 µs", "4.4 µs"],
+              ["Each command forced to disk, one client", "5,900", "160 µs", "322 µs"],
+              ["Group commit, 64 clients waiting", "63,797", "933 µs", "2.1 ms"],
+            ],
+            note: "From the repository's docs/performance.md: a shared 4 vCPU cloud Xeon, OpenJDK 21, no pinning. Closed loops, so service time, not latency under a given arrival rate. JMH's own error bars are 10 to 40%: read these as orders of magnitude.",
           },
           {
             t: "p",
-            text: "The Java engine has no performance numbers yet: JMH micro-benchmarks and the zero-allocation hot path are phase 6. Every figure below is the C++ prototype's and says nothing about the Java code.",
+            text: "What they say: matching is not the bottleneck, durability is. Forcing every command to disk caps one instrument near 6,000 commands a second, whatever the load. Group commit, now the default, lifts that cap under load: about 11 times the throughput at 64 clients, with every acknowledged command still on disk.",
+          },
+          {
+            t: "p",
+            text: "End to end, an open-loop client that counts every stall (no coordinated omission) gets about 12,000 FIX requests a second through with a p99 under 0.1 s, against about 3,000 over REST, client and venue sharing the same 4 vCPUs. Above that, the instrument's thread saturates and the venue refuses new orders with `OVERLOADED` instead of letting latency grow without bound.",
+          },
+          {
+            t: "p",
+            text: "Every figure below is the C++ prototype's and says nothing about the Java code.",
           },
           { t: "h", text: "Speed: the C++ prototype" },
           {
@@ -186,8 +206,8 @@ export const casesEn: CaseStudy[] = [
           {
             t: "list",
             items: [
-              "Phase 4: self-trade prevention, auctions, trading phases and circuit breakers.",
-              "Phase 6: JMH micro-benchmarks, a zero-allocation hot path and published latency for the Java engine, with its methodology, pinned to an isolated core, with the full histogram of every run.",
+              "Finish phases 5 to 9: the rest of pre-trade risk, regulatory evidence (surveillance alerts), security and operations.",
+              "Rerun the benchmarks on a machine with stable, pinned cores, then compare garbage collectors (G1, ZGC, Shenandoah) under the end-to-end load test.",
               "Carry the prototype's lesson over: size the Java engine's id map up front, and measure the memory cost against the latency gain.",
             ],
           },
