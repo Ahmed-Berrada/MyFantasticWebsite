@@ -34,7 +34,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
             );
           case "code":
             return (
-              <pre key={i} tabIndex={0} role="region" aria-label="Code" className="scroll-x [--scroll-bg:var(--sheet)] my-6 overflow-x-auto rounded-[6px] border border-line bg-sheet p-4 font-mono text-[12.5px] leading-relaxed text-ink">
+              <pre key={i} tabIndex={0} role="region" aria-label={`Code: ${b.text.split("\n")[0]}`} className="scroll-x [--scroll-bg:var(--sheet)] my-6 overflow-x-auto rounded-[6px] border border-line bg-sheet p-4 font-mono text-[12.5px] leading-relaxed text-ink">
                 <code>{b.text}</code>
               </pre>
             );
