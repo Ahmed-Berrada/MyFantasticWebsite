@@ -107,8 +107,7 @@ export const fr: Dict = {
         "Le cœur d'une plateforme de négociation en Java 21, construit pour être juste d'abord : ordres en FIX 4.4 ou en REST, chacun journalisé avant d'être apparié, et l'état exact reconstruit après un crash.",
       facts: [
         "Vérifié par des tests de propriétés, un modèle de référence, un test de crash avec SIGKILL et des tests de session FIX sur un vrai socket, avec des seuils de couverture et de score de mutation en CI.",
-        "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul (p99 1,8 µs) sur une machine partagée à 4 vCPU. C'est l'écriture sur disque, pas l'appariement, qui fixe la limite.",
-        "Il a commencé comme un prototype C++, aujourd'hui archivé, mesuré à 149 ns de médiane par opération sur un portable.",
+        "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul (p99 1,8 µs) sur une machine partagée à 4 vCPU ; c'est l'écriture sur disque, pas l'appariement, qui fixe la limite. Le prototype C++, archivé, tournait à 149 ns médianes par opération sur un portable.",
       ],
       demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet.",
       repo: "Order_Book sur GitHub",
@@ -118,12 +117,13 @@ export const fr: Dict = {
     volarena: {
       title: "VolArena",
       plain:
-        "Un benchmark en direct et pré-enregistré de modèles de prévision IA sur la volatilité des cryptomonnaies. Chaque prévision est chaînée par hachage et ne compte que si deux autorités extérieures l'ont horodatée avant l'ouverture de sa fenêtre ; elle est notée une fois la fenêtre fermée.",
+        "Les nouveaux modèles de prévision IA battent-ils vraiment les modèles financiers classiques sur la volatilité, une fois le test impossible à truquer ? Un benchmark en direct et pré-enregistré sur le Bitcoin, l'Ether et Solana.",
       facts: [
-        "Dans un backtest sur 1 331 heures (une sur sept, toutes après la sortie de chaque modèle), quatre des cinq modèles de fondation (tous sauf TTM, qui donne une prévision ponctuelle) ont une perte moyenne plus basse qu'un log-HAR saisonnier sur le Bitcoin et Solana. À une semaine, face à un log-HAR simple, aucun.",
-        "L'étude porte sur la fabrication de ces victoires : retirer les termes d'heure de la journée de la référence, ou faire commencer l'échantillon avant une seule heure de krach, et le classement change.",
-        "Test en direct depuis le 29 novembre 2026, trois fois par heure ; premier regard confirmatoire le 27 février 2027. Article en brouillon.",
+        "Pour l'instant, dans un backtest sur 1 331 heures postérieures à la sortie de chaque modèle : à une heure, les cinq modèles de fondation ont une perte moyenne plus basse qu'un log-HAR saisonnier sur le Bitcoin et Solana, mais seul Chronos-2 sur l'Ether. À une semaine, face à un log-HAR simple, aucun.",
+        "Une prévision ne compte que si deux autorités extérieures l'ont horodatée avant l'ouverture de sa fenêtre. En direct depuis le 29 novembre 2026 ; premier regard confirmatoire le 27 février 2027. Article en brouillon.",
       ],
+      summaryTitle: "À une heure, en backtest : modèles dont la perte moyenne est plus basse que la référence",
+      summaryItem: "{asset} : {k} sur {n}",
       leaderboard: "Classement en direct",
       repo: "VolArena sur GitHub",
     },
@@ -335,7 +335,7 @@ export const fr: Dict = {
     },
     vol: {
       lower: "Perte moyenne plus basse que la référence",
-      higher: "Perte moyenne plus haute",
+      higher: "Perte moyenne plus haute que la référence",
       model: "Modèle",
       table: "{horizon}, {n} fenêtres",
       horizons: { "1h": "À une heure", "1d": "À un jour", "1w": "À une semaine" },

@@ -109,8 +109,7 @@ export const en = {
         "The core of a trading venue in Java 21, built to be right first: orders over FIX 4.4 or REST, each one journaled before it is matched, and the exact state rebuilt after a crash.",
       facts: [
         "Checked by property-based tests, a reference model, a SIGKILL crash test and FIX session tests over a real socket, with coverage and mutation-score gates in CI.",
-        "Measured after it was right: about 2.2 million commands a second through matching alone (p99 1.8 µs) on a shared 4 vCPU machine. Writing to disk, not matching, sets the limit.",
-        "It started as a C++ prototype, now archived, measured at a 149 ns median per operation on a laptop.",
+        "Measured after it was right: about 2.2 million commands a second through matching alone (p99 1.8 µs) on a shared 4 vCPU machine; writing to disk, not matching, sets the limit. The archived C++ prototype ran at a 149 ns median per operation on a laptop.",
       ],
       demo: "A TypeScript port of the prototype's structure, running in this tab.",
       repo: "Order_Book on GitHub",
@@ -120,12 +119,13 @@ export const en = {
     volarena: {
       title: "VolArena",
       plain:
-        "A live, pre-registered benchmark of AI forecasting models on crypto volatility. Every forecast is hash-chained and counts only if two outside authorities timestamped it before its window opened; it is scored once the window closes.",
+        "Do new AI forecasting models really beat classic finance models on market volatility, once the test cannot be gamed? A live, pre-registered benchmark on Bitcoin, Ether and Solana.",
       facts: [
-        "In a backtest on 1,331 hours (one in seven, all after every model's release), four of the five foundation models (all but TTM, a point forecaster) have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana. At one week ahead, against a plain log-HAR, none does.",
-        "The study is about how such wins get manufactured: drop the benchmark's hour-of-day terms, or start the sample before one crash hour, and the ranking changes.",
-        "Live test running since 29 November 2026, three times an hour; first confirmatory look on 27 February 2027. Paper in draft.",
+        "So far, in a backtest on 1,331 hours after every model's release: one hour ahead, all five foundation models have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana, but only Chronos-2 on Ether. One week ahead, against a plain log-HAR, none does.",
+        "A forecast counts only if two outside authorities timestamped it before its window opened. Live since 29 November 2026; first confirmatory look on 27 February 2027. Paper in draft.",
       ],
+      summaryTitle: "One hour ahead, in backtest: models with a lower mean loss than the benchmark",
+      summaryItem: "{asset}: {k} of {n}",
       leaderboard: "Live leaderboard",
       repo: "VolArena on GitHub",
     },
@@ -337,7 +337,7 @@ export const en = {
     },
     vol: {
       lower: "Lower mean loss than the benchmark",
-      higher: "Higher mean loss",
+      higher: "Higher mean loss than the benchmark",
       model: "Model",
       table: "{horizon}, {n} windows",
       horizons: { "1h": "One hour ahead", "1d": "One day ahead", "1w": "One week ahead" },
