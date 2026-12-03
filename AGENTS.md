@@ -2,7 +2,7 @@
 
 ## Project snapshot
 - Portfolio for ahmedberrada.com. Goal: a recruiter knows within 10 seconds who he is, what job he wants, his proof
-  and how to reach him. Headline: "Software & AI engineer" (AI is his ESIEA major), open to a CDI in Paris from
+  and how to reach him. Headline: "Software & AI engineer" (AI is his ESIEA major), open to a permanent role (a CDI) in Paris from
   September 2027 or a role abroad with visa sponsorship (he needs one everywhere outside France; not Morocco). No phone
   number anywhere public, site or CV PDFs. Targets the
   best-paid roles (finance first, then AI and maths). Siemens Mobility is the flagship story; the slogan
@@ -11,7 +11,9 @@
   (project + dated path) -> Work (Order Book, VolArena) -> Writing (compact list) -> Background (two-line
   metro map + education, tools, languages) -> Contact. Only two interactive pieces on it (the VolArena figure is static): the hero graph and the
   order-book demo (behind a button on phones). Every number appears once per depth: once on the home page, then in
-  detail in the case study. Keep it short: about 4,800 px on desktop, about 8 phone screens today.
+  detail in the case study (a card's figure may carry the numbers its facts summarise in words, never both). Keep it
+  short: about 5,200 px on desktop and under 9 phone screens with two cards (measure with a script, re-check after any
+  change to the home page). On phones the VolArena table becomes a three-line summary and the tools list folds away.
 - Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, vitest. Deployed on Vercel.
 - Two languages: English at `/`, French under `/fr`. Route groups `(en)` and `(fr)/fr` each have their own root layout
   (`<html lang>`), both using `components/RootShell.tsx`. Pages are thin: they call `components/*Page.tsx` with a `lang`.
@@ -63,6 +65,10 @@
 - The radio demo takes input from its own field, never from a window-wide key listener. Hover state must survive a
   frame getting shorter (guard indexes against the current frame).
 - Large statistics never animate through wrong values.
+- English pages say "permanent role", never "CDI" (French jargon); French pages keep "CDI".
+- Scrollable regions use `.scroll-x` with `tabIndex={0}` and a label; `components/ScrollStops.tsx` drops the tab stop
+  once the page runs if the region does not overflow. Table columns whose cells all start with a digit are
+  right-aligned (`components/Blocks.tsx`).
 - The hero carries a plain-words proof line; the Siemens section on the home page avoids acronyms beyond CBTC (they
   live in the case study). The radio demo shows a two-car New York subway train and labels every device in plain
   words; typing `sl` in its field sends an original ASCII steam locomotive across (a wink, never the main visual).
