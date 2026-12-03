@@ -96,7 +96,7 @@ export const notesEn: Note[] = [
       { t: "h", text: "What it costs" },
       {
         t: "p",
-        text: "A full queue refuses the order at once (`OVERLOADED`) instead of growing without bound, so overload shows up as a visible refusal instead of unbounded queueing delay. And the sync to disk per command is a deliberate trade: no acknowledged order is lost, at the price of throughput. I have not measured that price yet. JMH benchmarking is phase 6 of the project.",
+        text: "A full queue refuses the order at once (`OVERLOADED`) instead of growing without bound, so overload shows up as a visible refusal instead of unbounded queueing delay. And no order is acknowledged before it is on disk: none is lost, at the price of throughput. Measured since, that price is about 160 µs a command, which caps one instrument near 6,000 commands a second when each command waits for its own flush. Group commit, now the default, lets the commands that queued together share one flush: about 11 times the throughput at 64 clients, with the same guarantee.",
       },
       {
         t: "p",

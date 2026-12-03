@@ -96,7 +96,7 @@ export const notesFr: Note[] = [
       { t: "h", text: "Ce que ça coûte" },
       {
         t: "p",
-        text: "Une file pleine refuse l'ordre aussitôt (`OVERLOADED`) au lieu de grandir sans limite : la surcharge se voit comme un refus explicite plutôt que comme une attente sans limite dans la file. Et la synchronisation sur disque à chaque commande est un compromis assumé : aucun ordre acquitté n'est perdu, au prix du débit. Je n'ai pas encore mesuré ce prix. Le benchmark JMH est la phase 6 du projet.",
+        text: "Une file pleine refuse l'ordre aussitôt (`OVERLOADED`) au lieu de grandir sans limite : la surcharge se voit comme un refus explicite plutôt que comme une attente sans limite dans la file. Et aucun ordre n'est acquitté avant d'être sur disque : aucun n'est perdu, au prix du débit. Mesuré depuis, ce prix est d'environ 160 µs par commande, ce qui plafonne un instrument vers 6 000 commandes par seconde quand chaque commande attend sa propre écriture forcée. Le group commit, désormais par défaut, laisse les commandes arrivées ensemble partager une seule écriture : environ 11 fois le débit à 64 clients, avec la même garantie.",
       },
       {
         t: "p",

@@ -106,8 +106,8 @@ export const fr: Dict = {
       plain:
         "Le cœur d'une plateforme de négociation en Java 21, construit pour être juste d'abord : ordres en FIX 4.4 ou en REST, chacun journalisé avant d'être apparié, et l'état exact reconstruit après un crash.",
       facts: [
-        "Vérifié par des tests de propriétés, un modèle de référence, un test de crash avec SIGKILL et des tests de session FIX sur un vrai socket, avec un seuil de 90 % de couverture en CI.",
-        "Le benchmark du moteur Java est la prochaine phase, volontairement : la justesse d'abord.",
+        "Vérifié par des tests de propriétés, un modèle de référence, un test de crash avec SIGKILL et des tests de session FIX sur un vrai socket, avec des seuils de couverture et de score de mutation en CI.",
+        "Mesuré une fois juste : environ 2,2 millions de commandes par seconde pour l'appariement seul (p99 1,8 µs) sur une machine partagée à 4 vCPU. C'est l'écriture sur disque, pas l'appariement, qui fixe la limite.",
         "Il a commencé comme un prototype C++, aujourd'hui archivé, mesuré à 149 ns de médiane par opération sur un portable.",
       ],
       demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet.",

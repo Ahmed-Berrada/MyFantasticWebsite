@@ -26,9 +26,10 @@
   English uses "90%", French "90 %".
 - Every number must trace to the CV (v3), a repository README or CI, or `src/content/bench` (measured with
   `scripts/bench-lob-engine.sh`). Do not round up, merge projects or quote a figure under a project it does not belong to:
-  Order Book is one project built twice: **lob-engine** (C++17, archived) is its prototype and owns every latency
-  figure; the Java engine (Order_Book repo) owns the correctness work and has no performance numbers until its phase 6.
-  Always say which version a number belongs to. `/work/lob-engine` redirects to `/work/order-book`.
+  Order Book is one project built twice: **lob-engine** (C++17, archived) is its prototype and owns the laptop
+  latency figures (149 ns median); the Java engine (Order_Book repo) owns the correctness work and its own figures from
+  the repo's `docs/performance.md` (shared 4 vCPU cloud machine, JMH error bars 10 to 40%, closed loops). Always say
+  which version a number belongs to, and never compare the two machines' numbers. `/work/lob-engine` redirects to `/work/order-book`.
 - Quote the first published lob-engine figures next to the reproduced ones, and say which is which. The README did not
   record the hardware of the first run; the reproductions are from an HP ProBook 450 G7 (i7-10510U, powersave governor, no pinning).
 - Siemens work is internal: only what the CV says. Illustrative frames are labelled as such. No real frames or code.
