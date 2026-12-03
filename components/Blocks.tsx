@@ -59,8 +59,8 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
                       {b.rows.map((r, ri) => (
                         <tr key={ri} className="border-b border-line align-top">
                           {r.map((c, ci) => (
-                            <td key={ci} className={`px-3 py-2.5 leading-snug ${ci === 0 ? "font-medium text-ink" : "text-ink-2"} ${numeric[ci] ? "text-right whitespace-nowrap tabular" : ""}`}>
-                              <Rich text={c} lang={lang} />
+                            <td key={ci} className={`px-3 py-2.5 leading-snug ${ci === 0 ? "font-medium text-ink" : "text-ink-2"} ${numeric[ci] ? "text-right tabular" : ""}`}>
+                              <Rich text={numeric[ci] ? c.replaceAll(" / ", "\u00a0/ ") : c} lang={lang} />
                             </td>
                           ))}
                         </tr>
