@@ -12,7 +12,7 @@ export default function PageEnd({ lang, next }: { lang: Lang; next: { title: str
   const t = getDict(lang).pageEnd;
   const cv = availableCvs().find((c) => c.lang === lang.toUpperCase());
   return (
-    <aside className="mt-24 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-16">
+    <div className="mt-24 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-16">
       <div>
         <p className="text-sm text-muted">{next ? t.next : ""}</p>
         {next ? (
@@ -38,6 +38,6 @@ export default function PageEnd({ lang, next }: { lang: Lang; next: { title: str
           )}
         </p>
       </div>
-    </aside>
+    </div>
   );
 }
