@@ -307,4 +307,120 @@ export const casesEn: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "volarena",
+    title: "VolArena: do AI forecasting models beat econometrics on volatility?",
+    plain: "A live, pre-registered benchmark: five AI time-series models against econometric ones on crypto volatility, each forecast timestamped before its window opens.",
+    stack: "Python 3.12, uv, GitHub Actions, RFC 3161 timestamps, Chronos-2, TimesFM 2.5, TiRex, Moirai 2, TTM",
+    status: "Live since 29 November 2026. Backtest results v1 frozen. First confirmatory look on 27 February 2027. Paper in draft.",
+    repos: [
+      { label: "VolArena on GitHub", href: "https://github.com/Ahmed-Berrada/volarena" },
+      { label: "Live leaderboard", href: "https://ahmed-berrada.github.io/volarena/" },
+      { label: "Results v1", href: "https://github.com/Ahmed-Berrada/volarena/blob/main/docs/results-v1.md" },
+    ],
+    updated: "2026-12-03",
+    sections: [
+      {
+        id: "problem",
+        blocks: [
+          {
+            t: "p",
+            text: "Time-series foundation models, such as Amazon's Chronos-2 or Google's TimesFM, forecast series they were never trained on. Papers report that they beat classical models. In finance, three shortcuts make such a win easy to manufacture: a weak benchmark, a sample that starts or stops on a tail event, and a test period the model may have seen in pretraining.",
+          },
+          {
+            t: "p",
+            text: "VolArena asks whether the win survives without them, on one well-studied target: the realized volatility of Bitcoin, Ether and Solana, one hour, one day and one week ahead. It is a methodological audit, not a trading product.",
+          },
+        ],
+      },
+      {
+        id: "constraints",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "Benchmarks properly specified: a log-HAR with hour-of-day terms at one hour, a log-HAR at one day and one week, beside GARCH variants and naive models. Fourteen models in all, every revision pinned.",
+              "A forecast for a window uses data up to one hour before it and is issued at least 15 minutes before it opens. It counts only if a timestamp from an outside authority (RFC 3161) proves it existed before the window opened; otherwise it is shown as unproven and left out of the tests.",
+              "Samples, hypotheses, tests and sample sizes are pre-registered. Every later change is a dated amendment in the repository.",
+              "One loss for volatility, QLIKE, which ranks models correctly even though realized volatility is only a noisy proxy of the true one.",
+              "No server: GitHub Actions runs everything, and the state lives on a branch of the repository.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "approach",
+        blocks: [
+          { t: "h", text: "The live loop" },
+          {
+            t: "p",
+            text: "Three times an hour, a workflow updates hourly statistics from Binance's one-minute bars, asks every model for the windows coming due, chains the batch into an append-only hash ledger, gets two timestamp tokens (FreeTSA and DigiCert), scores the windows that have closed and publishes the leaderboard. A daily job verifies the chain, the history and the proofs.",
+          },
+          { t: "h", text: "How it will conclude" },
+          {
+            t: "p",
+            text: "The confirmatory test is on the one-hour horizon: a power study shows that at one day, a 10% difference would take decades to detect. Looks happen monthly from day 90, 27 February 2027, with O'Brien-Fleming boundaries, so that an early stop does not inflate false positives. Equivalence tests (TOST) and Holm's correction cover the other hypotheses.",
+          },
+          { t: "h", text: "Before the live test" },
+          {
+            t: "p",
+            text: "The same code, frozen, run over history, each foundation model only after its release date, so that no window was in its pretraining data.",
+          },
+        ],
+      },
+      {
+        id: "result",
+        blocks: [
+          { t: "figure", id: "vol-ratios" },
+          {
+            t: "p",
+            text: "At one hour, on Bitcoin and Solana, the four probabilistic foundation models have a lower mean loss than the seasonal benchmark: ratios of 0.76 to 0.92, and a lower loss in 56 to 60% of hours. On Ether, only Chronos-2 does. TTM, which gives a point forecast rather than a distribution, loses in most hours. At one week ahead, no foundation model has a lower mean loss than the benchmark.",
+          },
+          { t: "h", text: "Three ways to manufacture a win" },
+          {
+            t: "list",
+            items: [
+              "Drop the benchmark's seasonality. Without hour-of-day terms, log-HAR's one-hour loss rises by 10 to 20%, and every foundation model beats that weakened benchmark on every asset.",
+              "Choose the start date. One hour, the crash of 10 October 2025 at 21:00 UTC, moves TimesFM 2.5's Bitcoin ratio from 0.84 to 1.22. Samples that start before or after it rank the models in opposite orders.",
+              "Trust a backtest that overlaps pretraining. A difference-in-differences between backtest and clean periods cannot isolate contamination: its placebo fails on 7 of 15 daily series.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Deribit's implied volatility loses on QLIKE, as a volatility risk premium implies, but adds information to the benchmark at one day.",
+          },
+          {
+            t: "p",
+            text: "These numbers are descriptive. Disclosed limits: one venue, three highly correlated assets. The live test is the one that decides.",
+          },
+        ],
+      },
+      {
+        id: "reproduce",
+        blocks: [
+          {
+            t: "code",
+            text: "git clone https://github.com/Ahmed-Berrada/volarena\ncd volarena\nuv sync --group tsfm      # baselines, Chronos-2, TimesFM 2.5, TiRex (CPU)\nuv run pytest -q\n# the live state is on the orphan branch `live`\ngit fetch origin live && git worktree add state live\nexport VOLARENA_ROOT=state\nuv run volarena verify          # hash chain, batches, schema, source\nuv run volarena verify-tsa      # RFC 3161 proofs of the last 48 h",
+          },
+          {
+            t: "p",
+            text: "The backtest tables, their code commit and the decision record are in [results v1](https://github.com/Ahmed-Berrada/volarena/blob/main/docs/results-v1.md); `bash scripts/make_results_v1.sh` regenerates them.",
+          },
+        ],
+      },
+      {
+        id: "next",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "First confirmatory look on 27 February 2027, then monthly.",
+              "A fine-tuned Chronos-2, with a LoRA recipe frozen in advance, enters once its GPU run is published.",
+              "Finish the paper, now a draft, with the live result.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];

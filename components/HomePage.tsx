@@ -22,7 +22,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <JsonLd data={personJsonLd(lang)} />
       <Hero t={t.hero} cvHref={mine?.href ?? null} cvOtherHref={other?.href ?? null} />
       <Siemens t={t.siemens} lang={lang} />
-      <Work t={t.work} lang={lang} />
+      <Work t={t.work} figures={t.figures} lang={lang} />
       <WritingList notes={getNotes(lang)} t={t.writing} lang={lang} />
       <Background t={t.background} />
       <Contact t={t.contact} cvEn={cvs.find((c) => c.lang === "EN")?.href ?? null} cvFr={cvs.find((c) => c.lang === "FR")?.href ?? null} />

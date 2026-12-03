@@ -304,4 +304,120 @@ export const casesFr: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "volarena",
+    title: "VolArena : l'IA prévoit-elle la volatilité mieux que l'économétrie ?",
+    plain: "Un benchmark en direct et pré-enregistré : cinq modèles IA de séries temporelles contre l'économétrie sur la volatilité crypto, chaque prévision horodatée.",
+    stack: "Python 3.12, uv, GitHub Actions, horodatage RFC 3161, Chronos-2, TimesFM 2.5, TiRex, Moirai 2, TTM",
+    status: "En direct depuis le 29 novembre 2026. Résultats de backtest v1 figés. Premier regard confirmatoire le 27 février 2027. Article en brouillon.",
+    repos: [
+      { label: "VolArena sur GitHub", href: "https://github.com/Ahmed-Berrada/volarena" },
+      { label: "Classement en direct", href: "https://ahmed-berrada.github.io/volarena/" },
+      { label: "Résultats v1", href: "https://github.com/Ahmed-Berrada/volarena/blob/main/docs/results-v1.md" },
+    ],
+    updated: "2026-12-03",
+    sections: [
+      {
+        id: "problem",
+        blocks: [
+          {
+            t: "p",
+            text: "Les modèles de fondation pour séries temporelles, comme Chronos-2 d'Amazon ou TimesFM de Google, prévoient des séries sur lesquelles ils n'ont jamais été entraînés. Des articles rapportent qu'ils battent les modèles classiques. En finance, trois raccourcis rendent une telle victoire facile à fabriquer : une référence faible, un échantillon qui commence ou s'arrête sur un événement extrême, et une période de test que le modèle a pu voir à l'entraînement.",
+          },
+          {
+            t: "p",
+            text: "VolArena demande si la victoire survit sans eux, sur une cible bien étudiée : la volatilité réalisée du Bitcoin, de l'Ether et de Solana, à une heure, un jour et une semaine. C'est un audit méthodologique, pas un produit de trading.",
+          },
+        ],
+      },
+      {
+        id: "constraints",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "Des références bien spécifiées : un log-HAR avec des termes d'heure de la journée à une heure, un log-HAR à un jour et une semaine, à côté de variantes GARCH et de modèles naïfs. Quatorze modèles en tout, chaque révision épinglée.",
+              "La prévision d'une fenêtre utilise les données jusqu'à une heure avant et est émise au moins 15 minutes avant son ouverture. Elle ne compte que si un horodatage d'une autorité extérieure (RFC 3161) prouve qu'elle existait avant l'ouverture ; sinon elle est marquée non prouvée et exclue des tests.",
+              "Échantillons, hypothèses, tests et tailles d'échantillon sont pré-enregistrés. Tout changement ultérieur est un amendement daté dans le dépôt.",
+              "Une seule perte pour la volatilité, QLIKE, qui classe correctement les modèles même si la volatilité réalisée n'est qu'un proxy bruité de la vraie.",
+              "Pas de serveur : GitHub Actions fait tout tourner, et l'état vit sur une branche du dépôt.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "approach",
+        blocks: [
+          { t: "h", text: "La boucle en direct" },
+          {
+            t: "p",
+            text: "Trois fois par heure, un workflow met à jour les statistiques horaires à partir des barres d'une minute de Binance, demande à chaque modèle les fenêtres qui arrivent, chaîne le lot dans un registre de hachage en ajout seul, obtient deux jetons d'horodatage (FreeTSA et DigiCert), note les fenêtres fermées et publie le classement. Une tâche quotidienne vérifie la chaîne, l'historique et les preuves.",
+          },
+          { t: "h", text: "Comment il conclura" },
+          {
+            t: "p",
+            text: "Le test confirmatoire porte sur l'horizon d'une heure : une étude de puissance montre qu'à un jour, détecter une différence de 10 % prendrait des décennies. Les regards ont lieu chaque mois à partir du jour 90, le 27 février 2027, avec des bornes d'O'Brien-Fleming, pour qu'un arrêt précoce ne gonfle pas les faux positifs. Des tests d'équivalence (TOST) et la correction de Holm couvrent les autres hypothèses.",
+          },
+          { t: "h", text: "Avant le test en direct" },
+          {
+            t: "p",
+            text: "Le même code, figé, rejoué sur l'historique, chaque modèle de fondation seulement après sa date de sortie, pour qu'aucune fenêtre n'ait été dans ses données d'entraînement.",
+          },
+        ],
+      },
+      {
+        id: "result",
+        blocks: [
+          { t: "figure", id: "vol-ratios" },
+          {
+            t: "p",
+            text: "À une heure, sur le Bitcoin et Solana, les quatre modèles de fondation probabilistes ont une perte moyenne plus basse que la référence saisonnière : des ratios de 0,76 à 0,92, et une perte plus basse dans 56 à 60 % des heures. Sur l'Ether, seul Chronos-2 y parvient. TTM, qui donne une prévision ponctuelle plutôt qu'une distribution, perd la plupart des heures. À une semaine, aucun modèle de fondation n'a une perte moyenne plus basse que la référence.",
+          },
+          { t: "h", text: "Trois façons de fabriquer une victoire" },
+          {
+            t: "list",
+            items: [
+              "Retirer la saisonnalité de la référence. Sans termes d'heure de la journée, la perte à une heure du log-HAR augmente de 10 à 20 %, et chaque modèle de fondation bat cette référence affaiblie sur chaque actif.",
+              "Choisir la date de départ. Une seule heure, le krach du 10 octobre 2025 à 21:00 UTC, fait passer le ratio de TimesFM 2.5 sur le Bitcoin de 0,84 à 1,22. Des échantillons qui commencent avant ou après classent les modèles dans des ordres opposés.",
+              "Se fier à un backtest qui recouvre l'entraînement. Une double différence entre périodes de backtest et périodes propres ne peut pas isoler la contamination : son placebo échoue sur 7 des 15 séries journalières.",
+            ],
+          },
+          {
+            t: "p",
+            text: "La volatilité implicite de Deribit perd sur QLIKE, comme le laisse attendre une prime de risque de volatilité, mais apporte de l'information à la référence à un jour.",
+          },
+          {
+            t: "p",
+            text: "Ces chiffres sont descriptifs. Limites déclarées : une seule plateforme, trois actifs très corrélés. C'est le test en direct qui tranchera.",
+          },
+        ],
+      },
+      {
+        id: "reproduce",
+        blocks: [
+          {
+            t: "code",
+            text: "git clone https://github.com/Ahmed-Berrada/volarena\ncd volarena\nuv sync --group tsfm      # baselines, Chronos-2, TimesFM 2.5, TiRex (CPU)\nuv run pytest -q\n# the live state is on the orphan branch `live`\ngit fetch origin live && git worktree add state live\nexport VOLARENA_ROOT=state\nuv run volarena verify          # hash chain, batches, schema, source\nuv run volarena verify-tsa      # RFC 3161 proofs of the last 48 h",
+          },
+          {
+            t: "p",
+            text: "Les tableaux du backtest, leur commit de code et le registre des décisions sont dans les [résultats v1](https://github.com/Ahmed-Berrada/volarena/blob/main/docs/results-v1.md) ; `bash scripts/make_results_v1.sh` les régénère.",
+          },
+        ],
+      },
+      {
+        id: "next",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "Premier regard confirmatoire le 27 février 2027, puis chaque mois.",
+              "Un Chronos-2 affiné, avec une recette LoRA figée à l'avance, entre une fois son entraînement GPU publié.",
+              "Terminer l'article, aujourd'hui en brouillon, avec le résultat en direct.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];

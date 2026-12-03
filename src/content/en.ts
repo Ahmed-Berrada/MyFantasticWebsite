@@ -117,6 +117,18 @@ export const en = {
       prototype: "C++ prototype on GitHub",
       show: "Show the live order book",
     },
+    volarena: {
+      title: "VolArena",
+      plain:
+        "A live, pre-registered benchmark of AI forecasting models on crypto volatility. Every forecast is hash-chained and timestamped by two outside authorities before its window opens, then scored once it closes.",
+      facts: [
+        "In a backtest on 1,331 hourly windows that no model could have seen in pretraining, the four probabilistic foundation models have a lower mean loss than a seasonal HAR benchmark on Bitcoin and Solana (QLIKE ratios 0.76 to 0.92). At one week ahead, none does.",
+        "The study is about how such wins get manufactured: drop the benchmark's hour-of-day terms, or start the sample before one crash hour, and the ranking changes.",
+        "Live test running since 29 November 2026, every 15 minutes; first confirmatory look on 27 February 2027. Paper in draft.",
+      ],
+      leaderboard: "Live leaderboard",
+      repo: "VolArena on GitHub",
+    },
     pricer: {
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",
     },
@@ -329,7 +341,7 @@ export const en = {
       model: "Model",
       table: "{horizon}, {n} windows",
       horizons: { "1h": "One hour ahead", "1d": "One day ahead", "1w": "One week ahead" },
-      note: "Each value is a model's mean QLIKE loss divided by that of a seasonal HAR benchmark, on the same windows, from {from} to {to}. The vertical bar is 1: the benchmark. Backtest, frozen code, descriptive only; the confirmatory test is the live one.",
+      note: "Each value is a model's mean QLIKE loss divided by the benchmark's (a log-HAR, with hour-of-day terms at one hour), on the same windows, from {from} to {to}. The vertical bar is 1: the benchmark. Backtest, frozen code, descriptive only; the confirmatory test is the live one.",
     },
   },
 };

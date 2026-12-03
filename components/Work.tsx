@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LiveOrderBook from "./LiveOrderBook";
 import PhoneReveal from "./PhoneReveal";
+import VolRatios from "./figures/VolRatios";
 import { localPath } from "@/src/lib/seo";
 import type { Dict } from "@/src/content";
 import type { Lang } from "@/src/content/types";
@@ -65,7 +66,7 @@ function Project({
   );
 }
 
-export default function Work({ t, lang }: { t: Dict["work"]; lang: Lang }) {
+export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: Dict["figures"]; lang: Lang }) {
   return (
     <section id="work" className="border-t border-line-2 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -91,6 +92,19 @@ export default function Work({ t, lang }: { t: Dict["work"]; lang: Lang }) {
           </PhoneReveal>
         </Project>
 
+        <Project
+          lang={lang}
+          title={t.volarena.title}
+          plain={t.volarena.plain}
+          facts={t.volarena.facts}
+          links={[
+            { label: t.caseCta, href: "/work/volarena", internal: true },
+            { label: t.volarena.leaderboard, href: "https://ahmed-berrada.github.io/volarena/" },
+            { label: t.volarena.repo, href: "https://github.com/Ahmed-Berrada/volarena" },
+          ]}
+        >
+          <VolRatios t={figures.vol} lang={lang} horizons={["1h"]} id="vol-home" />
+        </Project>
       </div>
     </section>
   );

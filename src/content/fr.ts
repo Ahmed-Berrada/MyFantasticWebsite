@@ -115,6 +115,18 @@ export const fr: Dict = {
       prototype: "Prototype C++ sur GitHub",
       show: "Voir le carnet d'ordres en direct",
     },
+    volarena: {
+      title: "VolArena",
+      plain:
+        "Un benchmark en direct et pré-enregistré de modèles de prévision IA sur la volatilité des cryptomonnaies. Chaque prévision est chaînée par hachage et horodatée par deux autorités extérieures avant l'ouverture de sa fenêtre, puis notée une fois celle-ci fermée.",
+      facts: [
+        "Dans un backtest sur 1 331 fenêtres horaires qu'aucun modèle n'a pu voir à l'entraînement, les quatre modèles de fondation probabilistes ont une perte moyenne plus basse qu'une référence HAR saisonnière sur le Bitcoin et Solana (ratios QLIKE de 0,76 à 0,92). À une semaine, aucun.",
+        "L'étude porte sur la fabrication de ces victoires : retirer les termes d'heure de la journée de la référence, ou faire commencer l'échantillon avant une seule heure de krach, et le classement change.",
+        "Test en direct depuis le 29 novembre 2026, toutes les 15 minutes ; premier regard confirmatoire le 27 février 2027. Article en brouillon.",
+      ],
+      leaderboard: "Classement en direct",
+      repo: "VolArena sur GitHub",
+    },
     pricer: {
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",
     },
@@ -327,7 +339,7 @@ export const fr: Dict = {
       model: "Modèle",
       table: "{horizon}, {n} fenêtres",
       horizons: { "1h": "À une heure", "1d": "À un jour", "1w": "À une semaine" },
-      note: "Chaque valeur est la perte QLIKE moyenne d'un modèle divisée par celle d'une référence HAR saisonnière, sur les mêmes fenêtres, du {from} au {to}. La barre verticale vaut 1 : la référence. Backtest, code figé, purement descriptif ; le test confirmatoire est le test en direct.",
+      note: "Chaque valeur est la perte QLIKE moyenne d'un modèle divisée par celle de la référence (un log-HAR, avec des termes d'heure de la journée à une heure), sur les mêmes fenêtres, du {from} au {to}. La barre verticale vaut 1 : la référence. Backtest, code figé, purement descriptif ; le test confirmatoire est le test en direct.",
     },
   },
 };
