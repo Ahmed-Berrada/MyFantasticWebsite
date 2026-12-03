@@ -313,7 +313,7 @@ export const casesFr: CaseStudy[] = [
     repos: [
       { label: "VolArena sur GitHub", href: "https://github.com/Ahmed-Berrada/volarena" },
       { label: "Classement en direct", href: "https://ahmed-berrada.github.io/volarena/" },
-      { label: "Résultats v1", href: "https://github.com/Ahmed-Berrada/volarena/blob/main/docs/results-v1.md" },
+      { label: "Résultats v1", href: "https://github.com/Ahmed-Berrada/volarena/blob/ba580c7/docs/results-v1.md" },
     ],
     updated: "2026-12-03",
     sections: [
@@ -401,7 +401,7 @@ export const casesFr: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "Les tableaux du backtest, leur commit de code et le registre des décisions sont dans les [résultats v1](https://github.com/Ahmed-Berrada/volarena/blob/main/docs/results-v1.md) ; `bash scripts/make_results_v1.sh` les régénère.",
+            text: "Les tableaux du backtest, leur commit de code et le registre des décisions sont dans les [résultats v1](https://github.com/Ahmed-Berrada/volarena/blob/ba580c7/docs/results-v1.md) ; `bash scripts/make_results_v1.sh` les régénère.",
           },
         ],
       },

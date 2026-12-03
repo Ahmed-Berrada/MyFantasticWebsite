@@ -1,4 +1,6 @@
 import findings from "./volarena-v1.json";
+import { fmtDec } from "../../lib/format";
+import type { Lang } from "../types";
 
 /**
  * VolArena's frozen backtest findings: a byte-for-byte copy of `docs/findings.json` in
@@ -7,7 +9,7 @@ import findings from "./volarena-v1.json";
  */
 export const volarenaSource = {
   repo: "https://github.com/Ahmed-Berrada/volarena",
-  results: "https://github.com/Ahmed-Berrada/volarena/blob/main/docs/results-v1.md",
+  results: "https://github.com/Ahmed-Berrada/volarena/blob/ba580c7/docs/results-v1.md",
   leaderboard: "https://ahmed-berrada.github.io/volarena/",
   commit: "ba580c7",
 } as const;
@@ -38,4 +40,19 @@ export function ratioGrid(h: Horizon): { models: string[]; assets: string[]; at:
     return r;
   };
   return { models, assets, at };
+}
+
+/** The figure's scale, shared by every horizon so dots compare across tables. Covers every ratio in results v1. */
+export const SCALE = { lo: 0.7, hi: 1.25 } as const;
+
+/** Two decimals, or three when two would print a ratio that is not 1 as exactly 1 (0.999 must not read "1.00"). */
+export function ratioText(v: number, lang: Lang): string {
+  const two = fmtDec(v, lang, 2);
+  return v !== 1 && two === fmtDec(1, lang, 2) ? fmtDec(v, lang, 3) : two;
+}
+
+/** Per asset, how many models have a lower mean loss than the benchmark at one horizon. */
+export function belowOne(h: Horizon): { asset: string; k: number; n: number }[] {
+  const g = ratioGrid(h);
+  return g.assets.map((asset) => ({ asset, k: g.models.filter((m) => g.at(m, asset).ratio < 1).length, n: g.models.length }));
 }
