@@ -7,7 +7,7 @@ export const fr: Dict = {
     homeDescription:
       "Ingénieur logiciel & IA : logiciel ferroviaire critique chez Siemens Mobility, moteurs de trading. Disponible pour un CDI à Paris dès septembre 2027.",
     jobTitle: "Ingénieur logiciel et IA",
-    person: "Ingénieur logiciel et IA. Alternant chez Siemens Mobility sur la ligne Crosstown de New York, élève-ingénieur à l'ESIEA (2027). Disponible pour un CDI à Paris à partir de septembre 2027.",
+    person: "Ingénieur logiciel et IA. Alternant chez Siemens Mobility sur la ligne Crosstown de New York, élève-ingénieur à l'ESIEA (2027). Disponible pour un CDI à partir de septembre 2027, à Paris ou à l'étranger.",
     writingTitle: "Articles, Ahmed Berrada",
     writingDescription: "Courtes notes techniques sur ce que j'ai mesuré ou construit : latence, déterminisme et vérification de code numérique.",
   },

@@ -7,9 +7,9 @@ export const en = {
   meta: {
     homeTitle: "Ahmed Berrada, software and AI engineer",
     homeDescription:
-      "Software & AI engineer: safety-critical rail software at Siemens Mobility, trading engines. Open to a CDI in Paris from September 2027.",
+      "Software & AI engineer: safety-critical rail software at Siemens Mobility, trading engines. Open to a permanent role from September 2027.",
     jobTitle: "Software and AI engineer",
-    person: "Software and AI engineer. Apprentice at Siemens Mobility on New York's Crosstown line, ESIEA engineering student (2027). Open to a CDI in Paris from September 2027.",
+    person: "Software and AI engineer. Apprentice at Siemens Mobility on New York's Crosstown line, ESIEA engineering student (2027). Open to a permanent role from September 2027, in Paris or abroad.",
     writingTitle: "Writing, Ahmed Berrada",
     writingDescription: "Short technical notes on things I measured or built: latency, determinism and checking numerical code.",
   },
@@ -34,7 +34,7 @@ export const en = {
   hero: {
     name: "Ahmed Berrada",
     role: "Software & AI engineer. I build systems that have to work, from New York's subway signalling to trading engines.",
-    open: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
+    open: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
     status: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility. French, English and Arabic.",
     proof: "At Siemens Mobility I built the tool that tests the radio software of New York's subway. The teams in France and India use it today.",
     thesis: ["Right first.", "Then fast."],
@@ -211,7 +211,7 @@ export const en = {
       { line: "school", when: "Sep 2026", name: "GDG on Campus ESIEA", note: "Co-founder" },
       { line: "school", when: "Nov 2026", name: "Junction", note: "Hackathon, Espoo" },
       { line: "work", when: "Nov 2026", name: "First delivery", note: "The test tooling ships with a CRG release" },
-      { line: "end", when: "Sep 2027", name: "Next stop", note: "A CDI in Paris" },
+      { line: "end", when: "Sep 2027", name: "Next stop", note: "A permanent role, in Paris or abroad" },
     ],
   },
   contact: {
@@ -226,7 +226,7 @@ export const en = {
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
+    status: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
     live: "The train graph, radio link, order book and pricer on this site run live in your browser.",
   },
   notFound: {

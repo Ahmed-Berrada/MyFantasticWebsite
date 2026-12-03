@@ -8,13 +8,13 @@ const TEXT: Record<Lang, { who: string; thesis: [string, string]; line: string; 
   en: {
     who: "Ahmed Berrada, software & AI engineer",
     thesis: ["Right first.", "Then fast."],
-    line: "From New York's subway signalling to trading engines. Open to a CDI in Paris, September 2027.",
+    line: "From New York's subway signalling to trading engines. Open to a permanent role, Paris or abroad, September 2027.",
     alt: "Ahmed Berrada, software and AI engineer. Right first. Then fast.",
   },
   fr: {
     who: "Ahmed Berrada, ingénieur logiciel & IA",
     thesis: ["D'abord juste.", "Ensuite rapide."],
-    line: "De la signalisation du métro de New York aux moteurs de trading. CDI à Paris, septembre 2027.",
+    line: "De la signalisation du métro de New York aux moteurs de trading. CDI à Paris ou à l'étranger, septembre 2027.",
     alt: "Ahmed Berrada, ingénieur logiciel et IA. D'abord juste. Ensuite rapide.",
   },
 };
