@@ -1,7 +1,7 @@
-import { ratioGrid, volarena, type Horizon } from "@/src/content/bench/volarena";
+import { SCALE, belowOne, ratioGrid, ratioText, volarena, type Horizon } from "@/src/content/bench/volarena";
 import type { Dict } from "@/src/content";
 import type { Lang } from "@/src/content/types";
-import { fill, fmtDec, fmtInt } from "@/src/lib/format";
+import { fill, fmtDate, fmtInt } from "@/src/lib/format";
 
 type T = Dict["figures"]["vol"];
 
@@ -14,87 +14,108 @@ const NAMES: Record<string, string> = {
   ttm: "TTM",
 };
 
-// One fixed scale for every horizon, so dots compare across tables. Covers every ratio in results v1.
-const LO = 0.7;
-const HI = 1.25;
-const pos = (v: number) => `${((Math.min(HI, Math.max(LO, v)) - LO) / (HI - LO)) * 100}%`;
+const pos = (v: number) => `${((Math.min(SCALE.hi, Math.max(SCALE.lo, v)) - SCALE.lo) / (SCALE.hi - SCALE.lo)) * 100}%`;
 
-/** Two decimals, or three when two would round a ratio onto the benchmark line. */
-function ratioText(v: number, lang: Lang): string {
-  const two = fmtDec(v, lang, 2);
-  return v !== 1 && Math.round(v * 100) === 100 ? fmtDec(v, lang, 3) : two;
+function Legend({ t }: { t: T }) {
+  return (
+    <p className="mt-2 mb-4 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-ink-2">
+      <span className="flex items-center gap-2">
+        <span aria-hidden className="size-3 rounded-full border-2 border-ink bg-accent" />
+        {t.lower}
+      </span>
+      <span className="flex items-center gap-2">
+        <span aria-hidden className="size-3 rounded-full border-2 border-ink bg-ground" />
+        {t.higher}
+      </span>
+    </p>
+  );
 }
 
 /**
- * VolArena's backtest as a table of dot plots: per model and asset, the ratio of its QLIKE loss to the benchmark's (seasonal log-HAR at 1h, log-HAR at 1d and 1w)
- * loss, on one shared scale with the benchmark at 1. Yellow only below 1. Every value is printed, so colour
- * is never the only cue. Static: no script.
+ * VolArena's backtest as a table of dot plots: per model and asset, the ratio of its QLIKE loss to the benchmark's
+ * (seasonal log-HAR at 1h, log-HAR at 1d and 1w), on one shared scale with the benchmark as a bar at 1. Yellow only
+ * below 1. Every value is printed, so colour is never the only cue. Static: no script.
  */
 export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang; horizons: Horizon[]; id: string }) {
   const one = pos(1);
   return (
     <figure className="my-10" aria-labelledby={`${id}-caption`}>
-      <p className="mb-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-2">
-        <span className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-full border-2 border-ink bg-accent" />
-          {t.lower}
-        </span>
-        <span className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-full border-2 border-ink bg-ground" />
-          {t.higher}
-        </span>
-      </p>
-      {horizons.map((h) => {
+      {horizons.map((h, hi) => {
         const g = ratioGrid(h);
         const n = g.at(g.models[0], g.assets[0]).n;
-        const title = fill(t.table, { horizon: t.horizons[h], n: fmtInt(n, lang) });
+        const titleId = `${id}-${h}`;
         return (
-          <div key={h} className="scroll-x mt-6 overflow-x-auto first-of-type:mt-0" tabIndex={0} role="region" aria-label={title}>
-            <table className="w-full min-w-[340px] table-fixed border-collapse text-left text-sm">
-              <caption className="pb-2 text-left font-medium">{title}</caption>
-              <thead>
-                <tr className="border-b border-line-2">
-                  <th className="w-[30%] py-2 pr-3 font-medium text-ink-2">{t.model}</th>
-                  {g.assets.map((a) => (
-                    <th key={a} className="px-2 py-2 font-medium text-ink-2">
-                      {a}
+          <div key={h} className={hi > 0 ? "mt-10" : ""}>
+            <p id={titleId} className="font-medium">
+              {fill(t.table, { horizon: t.horizons[h], n: fmtInt(n, lang) })}
+            </p>
+            {hi === 0 && <Legend t={t} />}
+            <div className={`scroll-x overflow-x-auto ${hi > 0 ? "mt-3" : ""}`} tabIndex={0} role="region" aria-labelledby={titleId}>
+              <table className="w-full min-w-[320px] table-fixed border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-line-2">
+                    <th scope="col" className="w-[28%] py-2 pr-2 font-medium text-ink-2">
+                      {t.model}
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {g.models.map((m) => (
-                  <tr key={m} className="border-b border-line">
-                    <th scope="row" className="py-2.5 pr-3 font-medium whitespace-nowrap">
-                      {NAMES[m] ?? m}
-                    </th>
-                    {g.assets.map((a) => {
-                      const r = g.at(m, a).ratio;
-                      const below = r < 1;
-                      return (
-                        <td key={a} className="px-2 py-2.5 align-top">
-                          <span className={`block font-mono text-[13px] tabular ${below ? "font-semibold text-ink" : "text-ink-2"}`}>{ratioText(r, lang)}</span>
-                          <span aria-hidden className="relative mt-1.5 block h-3">
-                            <span className="absolute inset-x-0 top-1/2 h-px bg-line-2" />
-                            <span className="absolute top-0 h-3 w-0.5 -translate-x-1/2 bg-ink" style={{ left: one }} />
-                            <span
-                              className={`absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink ${below ? "bg-accent" : "bg-ground"}`}
-                              style={{ left: pos(r) }}
-                            />
-                          </span>
-                        </td>
-                      );
-                    })}
+                    {g.assets.map((a) => (
+                      <th key={a} scope="col" className="px-2 py-2 font-medium text-ink-2">
+                        {a}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {g.models.map((m) => (
+                    <tr key={m} className="border-b border-line">
+                      <th scope="row" className="py-2.5 pr-2 font-medium whitespace-nowrap">
+                        {NAMES[m] ?? m}
+                      </th>
+                      {g.assets.map((a) => {
+                        const r = g.at(m, a).ratio;
+                        const below = r < 1;
+                        return (
+                          <td key={a} className="px-2 py-2.5 align-top">
+                            <span className={`block font-mono text-[14px] tabular ${below ? "font-semibold text-ink" : "text-ink-2"}`}>{ratioText(r, lang)}</span>
+                            <span aria-hidden className="relative mt-1.5 block h-3">
+                              <span className="absolute inset-x-0 top-1/2 h-px bg-line-2" />
+                              <span
+                                className={`absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink sm:size-3 ${below ? "bg-accent" : "bg-ground"}`}
+                                style={{ left: pos(r) }}
+                              />
+                              {/* the benchmark, drawn over the dots so a ratio near 1 never hides it */}
+                              <span className="absolute -top-0.5 z-10 h-4 w-px -translate-x-1/2 bg-ink" style={{ left: one }} />
+                            </span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         );
       })}
       <figcaption id={`${id}-caption`} className="mt-4 max-w-[46rem] text-sm text-muted">
-        {fill(t.note, { from: volarena.window.from, to: volarena.window.to })}
+        {fill(t.note, { from: fmtDate(volarena.window.from, lang), to: fmtDate(volarena.window.to, lang) })}
       </figcaption>
     </figure>
+  );
+}
+
+/** On a phone, the home card's proof in three lines, from the same data; the full table is in the case study. */
+export function VolSummary({ title, item, lang }: { title: string; item: string; lang: Lang }) {
+  return (
+    <div className="border-t border-line pt-5">
+      <p className="text-sm text-ink-2">{title}</p>
+      <ul className="mt-3 space-y-1.5 font-mono text-[14px] tabular">
+        {belowOne("1h").map((r) => (
+          <li key={r.asset} className="flex items-center gap-3">
+            <span aria-hidden className={`size-3 rounded-full border-2 border-ink ${r.k > 0 ? "bg-accent" : "bg-ground"}`} />
+            {fill(item, { asset: r.asset, k: fmtInt(r.k, lang), n: fmtInt(r.n, lang) })}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

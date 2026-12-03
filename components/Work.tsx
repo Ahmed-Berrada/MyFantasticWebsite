@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LiveOrderBook from "./LiveOrderBook";
 import PhoneReveal from "./PhoneReveal";
-import VolRatios from "./figures/VolRatios";
+import VolRatios, { VolSummary } from "./figures/VolRatios";
 import { localPath } from "@/src/lib/seo";
 import type { Dict } from "@/src/content";
 import type { Lang } from "@/src/content/types";
@@ -103,7 +103,13 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
             { label: t.volarena.repo, href: "https://github.com/Ahmed-Berrada/volarena" },
           ]}
         >
-          <VolRatios t={figures.vol} lang={lang} horizons={["1h"]} id="vol-home" />
+          {/* The full table from a tablet up; on a phone, its three-line summary (the table is in the case study). */}
+          <div className="hidden md:block">
+            <VolRatios t={figures.vol} lang={lang} horizons={["1h"]} id="vol-home" />
+          </div>
+          <div className="md:hidden">
+            <VolSummary title={t.volarena.summaryTitle} item={t.volarena.summaryItem} lang={lang} />
+          </div>
         </Project>
       </div>
     </section>
