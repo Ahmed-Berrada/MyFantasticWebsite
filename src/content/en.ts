@@ -120,11 +120,11 @@ export const en = {
     volarena: {
       title: "VolArena",
       plain:
-        "A live, pre-registered benchmark of AI forecasting models on crypto volatility. Every forecast is hash-chained and timestamped by two outside authorities before its window opens, then scored once it closes.",
+        "A live, pre-registered benchmark of AI forecasting models on crypto volatility. Every forecast is hash-chained and counts only if two outside authorities timestamped it before its window opened; it is scored once the window closes.",
       facts: [
-        "In a backtest on 1,331 hourly windows that no model could have seen in pretraining, the four probabilistic foundation models have a lower mean loss than a seasonal HAR benchmark on Bitcoin and Solana (QLIKE ratios 0.76 to 0.92). At one week ahead, none does.",
+        "In a backtest on 1,331 hours (one in seven, all after every model's release), four of the five foundation models (all but TTM, a point forecaster) have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana. At one week ahead, against a plain log-HAR, none does.",
         "The study is about how such wins get manufactured: drop the benchmark's hour-of-day terms, or start the sample before one crash hour, and the ranking changes.",
-        "Live test running since 29 November 2026, every 15 minutes; first confirmatory look on 27 February 2027. Paper in draft.",
+        "Live test running since 29 November 2026, three times an hour; first confirmatory look on 27 February 2027. Paper in draft.",
       ],
       leaderboard: "Live leaderboard",
       repo: "VolArena on GitHub",

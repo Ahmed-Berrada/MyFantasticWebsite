@@ -19,7 +19,7 @@ export interface Ratio {
   asset: string;
   model: string;
   n: number;
-  /** Mean QLIKE of the model over mean QLIKE of the seasonal HAR benchmark: below 1 is a lower loss. */
+  /** Mean QLIKE of the model over the benchmark's (seasonal log-HAR at 1h, log-HAR at 1d and 1w): below 1 is a lower loss. */
   ratio: number;
   /** Share of windows where the model's loss was lower. */
   share_better: number;

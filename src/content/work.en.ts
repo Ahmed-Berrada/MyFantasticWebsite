@@ -108,7 +108,7 @@ export const casesEn: CaseStudy[] = [
             rows: [
               ["Matching only", "2,200,000", "191 ns", "1.8 µs"],
               ["With the journal, buffered by the OS", "500,000", "1.5 µs", "4.4 µs"],
-              ["Each command forced to disk, one client", "5,900", "160 µs", "322 µs"],
+              ["Each command forced to disk (one thread, in process)", "5,900", "160 µs", "322 µs"],
               ["Group commit, 64 clients waiting", "63,797", "933 µs", "2.1 ms"],
             ],
             note: "From the repository's docs/performance.md: a shared 4 vCPU cloud Xeon, OpenJDK 21, no pinning. Closed loops, so service time, not latency under a given arrival rate. JMH's own error bars are 10 to 40%: read these as orders of magnitude.",
@@ -119,7 +119,7 @@ export const casesEn: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "End to end, an open-loop client that counts every stall (no coordinated omission) gets about 12,000 FIX requests a second through with a p99 under 0.1 s, against about 3,000 over REST, client and venue sharing the same 4 vCPUs. Above that, the instrument's thread saturates and the venue refuses new orders with `OVERLOADED` instead of letting latency grow without bound.",
+            text: "End to end, an open-loop client that counts every stall (no coordinated omission) gets about 12,000 FIX requests a second through with a p99 under 0.1 s, against about 3,000 over REST, client and venue sharing the same 4 vCPUs. Above that, latency climbs (p99 about 0.5 s at 16,000 a second); at 20,000 the instrument's queue is full and new orders are refused at once with `OVERLOADED` instead of letting latency grow without bound.",
           },
           {
             t: "p",
@@ -342,7 +342,7 @@ export const casesEn: CaseStudy[] = [
               "Benchmarks properly specified: a log-HAR with hour-of-day terms at one hour, a log-HAR at one day and one week, beside GARCH variants and naive models. Fourteen models in all, every revision pinned.",
               "A forecast for a window uses data up to one hour before it and is issued at least 15 minutes before it opens. It counts only if a timestamp from an outside authority (RFC 3161) proves it existed before the window opened; otherwise it is shown as unproven and left out of the tests.",
               "Samples, hypotheses, tests and sample sizes are pre-registered. Every later change is a dated amendment in the repository.",
-              "One loss for volatility, QLIKE, which ranks models correctly even though realized volatility is only a noisy proxy of the true one.",
+              "One loss for volatility, QLIKE: one of the losses whose ranking in expectation survives a noisy but unbiased realized-volatility proxy (Patton, 2011).",
               "No server: GitHub Actions runs everything, and the state lives on a branch of the repository.",
             ],
           },
@@ -359,12 +359,12 @@ export const casesEn: CaseStudy[] = [
           { t: "h", text: "How it will conclude" },
           {
             t: "p",
-            text: "The confirmatory test is on the one-hour horizon: a power study shows that at one day, a 10% difference would take decades to detect. Looks happen monthly from day 90, 27 February 2027, with O'Brien-Fleming boundaries, so that an early stop does not inflate false positives. Equivalence tests (TOST) and Holm's correction cover the other hypotheses.",
+            text: "The confirmatory test is on the one-hour horizon: a power study shows that at one day, a 10% difference would take about 17 to 34 years to detect. Looks happen monthly from day 90, 27 February 2027, with O'Brien-Fleming-type alpha spending (Lan-DeMets), which keeps the overall false-positive rate at its nominal level across looks. Equivalence tests (TOST) and Holm's correction cover the other hypotheses.",
           },
           { t: "h", text: "Before the live test" },
           {
             t: "p",
-            text: "The same code, frozen, run over history, each foundation model only after its release date, so that no window was in its pretraining data.",
+            text: "The same code, frozen, run over 2021 to 2026 and split at each foundation model's release date: only windows after it are free of pretraining contamination, and the earlier ones are reported as descriptive.",
           },
         ],
       },
@@ -374,13 +374,13 @@ export const casesEn: CaseStudy[] = [
           { t: "figure", id: "vol-ratios" },
           {
             t: "p",
-            text: "At one hour, on Bitcoin and Solana, the four probabilistic foundation models have a lower mean loss than the seasonal benchmark: ratios of 0.76 to 0.92, and a lower loss in 56 to 60% of hours. On Ether, only Chronos-2 does. TTM, which gives a point forecast rather than a distribution, loses in most hours. At one week ahead, no foundation model has a lower mean loss than the benchmark.",
+            text: "At one hour, on Bitcoin and Solana, the four probabilistic foundation models have a lower mean loss than the seasonal benchmark: ratios of 0.76 to 0.92, and a lower loss in 56 to 60% of hours. On Ether, only Chronos-2 does. TTM, which gives a point forecast rather than a distribution, loses in most hours. At one day they are also below 1, but one year of daily data cannot separate that from noise. At one week ahead, no foundation model has a lower mean loss than the benchmark.",
           },
           { t: "h", text: "Three ways to manufacture a win" },
           {
             t: "list",
             items: [
-              "Drop the benchmark's seasonality. Without hour-of-day terms, log-HAR's one-hour loss rises by 10 to 20%, and every foundation model beats that weakened benchmark on every asset.",
+              "Drop the benchmark's seasonality. Without hour-of-day terms, log-HAR's one-hour loss rises by 10 to 20%, and in backtest every foundation model beats that weakened benchmark on every asset.",
               "Choose the start date. One hour, the crash of 10 October 2025 at 21:00 UTC, moves TimesFM 2.5's Bitcoin ratio from 0.84 to 1.22. Samples that start before or after it rank the models in opposite orders.",
               "Trust a backtest that overlaps pretraining. A difference-in-differences between backtest and clean periods cannot isolate contamination: its placebo fails on 7 of 15 daily series.",
             ],

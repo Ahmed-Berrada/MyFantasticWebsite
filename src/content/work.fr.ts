@@ -50,7 +50,7 @@ export const casesFr: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "Interfaces : entrée d'ordres FIX 4.4 avec une drop copy pour les systèmes de risque, une API REST décrite en OpenAPI, un flux de données de marché de niveau 2 en WebSocket et un flux binaire séquencé avec retransmission. Les membres, les limites pré-négociation et un coupe-circuit (kill switch) sont placés devant les carnets, et une réplique de secours reçoit chaque commande de façon synchrone, avec une bascule manuelle et isolée (fencing).",
+            text: "Interfaces : entrée d'ordres FIX 4.4 avec une drop copy pour les systèmes de risque, une API REST décrite en OpenAPI, un flux de données de marché de niveau 2 en WebSocket et un flux binaire séquencé avec retransmission. Les membres, les limites pré-négociation et un coupe-circuit (kill switch) sont placés devant les carnets, et une réplique de secours reçoit chaque commande de façon synchrone, avec une bascule manuelle et du fencing : un primaire déchu ne peut plus rien acquitter.",
           },
           {
             t: "p",
@@ -105,7 +105,7 @@ export const casesFr: CaseStudy[] = [
             rows: [
               ["Appariement seul", "2 200 000", "191 ns", "1,8 µs"],
               ["Avec le journal, mis en tampon par l'OS", "500 000", "1,5 µs", "4,4 µs"],
-              ["Chaque commande forcée sur disque, un client", "5 900", "160 µs", "322 µs"],
+              ["Chaque commande forcée sur disque (un thread, en processus)", "5 900", "160 µs", "322 µs"],
               ["Group commit, 64 clients en attente", "63 797", "933 µs", "2,1 ms"],
             ],
             note: "Source : docs/performance.md du dépôt. Un Xeon cloud partagé à 4 vCPU, OpenJDK 21, sans épinglage. Boucles fermées : temps de service, pas latence sous un débit d'arrivée donné. Les barres d'erreur de JMH vont de 10 à 40 % : ce sont des ordres de grandeur.",
@@ -116,7 +116,7 @@ export const casesFr: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "De bout en bout, un client en boucle ouverte qui compte chaque blocage (sans omission coordonnée) fait passer environ 12 000 requêtes FIX par seconde avec un p99 sous 0,1 s, contre environ 3 000 en REST, client et marché partageant les mêmes 4 vCPU. Au-delà, le thread de l'instrument sature et le marché refuse les nouveaux ordres avec `OVERLOADED` au lieu de laisser la latence croître sans limite.",
+            text: "De bout en bout, un client en boucle ouverte qui compte chaque blocage (sans omission coordonnée) fait passer environ 12 000 requêtes FIX par seconde avec un p99 sous 0,1 s, contre environ 3 000 en REST, client et marché partageant les mêmes 4 vCPU. Au-delà, la latence grimpe (p99 vers 0,5 s à 16 000 par seconde) ; à 20 000 la file de l'instrument est pleine et les nouveaux ordres sont refusés aussitôt avec `OVERLOADED` au lieu de laisser la latence croître sans limite.",
           },
           {
             t: "p",
@@ -339,7 +339,7 @@ export const casesFr: CaseStudy[] = [
               "Des références bien spécifiées : un log-HAR avec des termes d'heure de la journée à une heure, un log-HAR à un jour et une semaine, à côté de variantes GARCH et de modèles naïfs. Quatorze modèles en tout, chaque révision épinglée.",
               "La prévision d'une fenêtre utilise les données jusqu'à une heure avant et est émise au moins 15 minutes avant son ouverture. Elle ne compte que si un horodatage d'une autorité extérieure (RFC 3161) prouve qu'elle existait avant l'ouverture ; sinon elle est marquée non prouvée et exclue des tests.",
               "Échantillons, hypothèses, tests et tailles d'échantillon sont pré-enregistrés. Tout changement ultérieur est un amendement daté dans le dépôt.",
-              "Une seule perte pour la volatilité, QLIKE, qui classe correctement les modèles même si la volatilité réalisée n'est qu'un proxy bruité de la vraie.",
+              "Une seule perte pour la volatilité, QLIKE : une des pertes dont le classement en espérance résiste à un proxy de volatilité réalisée bruité mais sans biais (Patton, 2011).",
               "Pas de serveur : GitHub Actions fait tout tourner, et l'état vit sur une branche du dépôt.",
             ],
           },
@@ -356,12 +356,12 @@ export const casesFr: CaseStudy[] = [
           { t: "h", text: "Comment il conclura" },
           {
             t: "p",
-            text: "Le test confirmatoire porte sur l'horizon d'une heure : une étude de puissance montre qu'à un jour, détecter une différence de 10 % prendrait des décennies. Les regards ont lieu chaque mois à partir du jour 90, le 27 février 2027, avec des bornes d'O'Brien-Fleming, pour qu'un arrêt précoce ne gonfle pas les faux positifs. Des tests d'équivalence (TOST) et la correction de Holm couvrent les autres hypothèses.",
+            text: "Le test confirmatoire porte sur l'horizon d'une heure : une étude de puissance montre qu'à un jour, détecter une différence de 10 % prendrait environ 17 à 34 ans. Les regards ont lieu chaque mois à partir du jour 90, le 27 février 2027, avec une dépense d'alpha de type O'Brien-Fleming (Lan-DeMets), qui maintient le taux global de faux positifs malgré les regards répétés. Des tests d'équivalence (TOST) et la correction de Holm couvrent les autres hypothèses.",
           },
           { t: "h", text: "Avant le test en direct" },
           {
             t: "p",
-            text: "Le même code, figé, rejoué sur l'historique, chaque modèle de fondation seulement après sa date de sortie, pour qu'aucune fenêtre n'ait été dans ses données d'entraînement.",
+            text: "Le même code, figé, rejoué sur 2021 à 2026 et coupé à la date de sortie de chaque modèle de fondation : seules les fenêtres postérieures sont exemptes de contamination par l'entraînement, les autres sont présentées comme descriptives.",
           },
         ],
       },
@@ -371,13 +371,13 @@ export const casesFr: CaseStudy[] = [
           { t: "figure", id: "vol-ratios" },
           {
             t: "p",
-            text: "À une heure, sur le Bitcoin et Solana, les quatre modèles de fondation probabilistes ont une perte moyenne plus basse que la référence saisonnière : des ratios de 0,76 à 0,92, et une perte plus basse dans 56 à 60 % des heures. Sur l'Ether, seul Chronos-2 y parvient. TTM, qui donne une prévision ponctuelle plutôt qu'une distribution, perd la plupart des heures. À une semaine, aucun modèle de fondation n'a une perte moyenne plus basse que la référence.",
+            text: "À une heure, sur le Bitcoin et Solana, les quatre modèles de fondation probabilistes ont une perte moyenne plus basse que la référence saisonnière : des ratios de 0,76 à 0,92, et une perte plus basse dans 56 à 60 % des heures. Sur l'Ether, seul Chronos-2 y parvient. TTM, qui donne une prévision ponctuelle plutôt qu'une distribution, perd la plupart des heures. À un jour ils sont aussi sous 1, mais un an de données journalières ne permet pas de distinguer cela du bruit. À une semaine, aucun modèle de fondation n'a une perte moyenne plus basse que la référence.",
           },
           { t: "h", text: "Trois façons de fabriquer une victoire" },
           {
             t: "list",
             items: [
-              "Retirer la saisonnalité de la référence. Sans termes d'heure de la journée, la perte à une heure du log-HAR augmente de 10 à 20 %, et chaque modèle de fondation bat cette référence affaiblie sur chaque actif.",
+              "Retirer la saisonnalité de la référence. Sans termes d'heure de la journée, la perte à une heure du log-HAR augmente de 10 à 20 %, et en backtest chaque modèle de fondation bat cette référence affaiblie sur chaque actif.",
               "Choisir la date de départ. Une seule heure, le krach du 10 octobre 2025 à 21:00 UTC, fait passer le ratio de TimesFM 2.5 sur le Bitcoin de 0,84 à 1,22. Des échantillons qui commencent avant ou après classent les modèles dans des ordres opposés.",
               "Se fier à un backtest qui recouvre l'entraînement. Une double différence entre périodes de backtest et périodes propres ne peut pas isoler la contamination : son placebo échoue sur 7 des 15 séries journalières.",
             ],
