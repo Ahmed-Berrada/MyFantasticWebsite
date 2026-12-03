@@ -12,6 +12,16 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 /** The path as a metro map, then education, tools and languages side by side: reference material, kept compact. */
 export default function Background({ t }: { t: Dict["background"] }) {
+  const tools = (
+    <dl className="space-y-1.5">
+      {t.tools.map((r) => (
+        <div key={r.label}>
+          <dt className="inline font-medium text-ink">{r.label}: </dt>
+          <dd className="inline">{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
   return (
     <section id="background" className="border-t border-line-2 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -21,16 +31,17 @@ export default function Background({ t }: { t: Dict["background"] }) {
           <Block title={t.educationTitle}>
             <p>{t.education}</p>
           </Block>
-          <Block title={t.toolsTitle}>
-            <dl className="space-y-1.5">
-              {t.tools.map((r) => (
-                <div key={r.label}>
-                  <dt className="inline font-medium text-ink">{r.label}: </dt>
-                  <dd className="inline">{r.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Block>
+          {/* Reference material: open on wider screens, one tap away on a phone. */}
+          <div className="hidden md:block">
+            <Block title={t.toolsTitle}>{tools}</Block>
+          </div>
+          <details className="group border-t border-line pt-5 md:hidden">
+            <summary className="link-tap flex cursor-pointer list-none items-center justify-between font-mono text-xs text-muted">
+              {t.toolsTitle}
+              <span aria-hidden className="text-base leading-none text-ink transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="mt-3 text-[15px] leading-relaxed text-ink-2">{tools}</div>
+          </details>
           <Block title={t.languagesTitle}>
             <p>{t.languages}</p>
           </Block>

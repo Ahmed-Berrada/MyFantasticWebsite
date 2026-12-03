@@ -89,6 +89,6 @@ export function personJsonLd(lang: Lang) {
     worksFor: { "@type": "Organization", name: "Siemens Mobility" },
     address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
     sameAs: [LINKS.github, LINKS.linkedin],
-    knowsAbout: ["C++", "Java", "Python", "Artificial intelligence", "Low-latency systems", "Matching engines", "Test automation", "Safety-critical software"],
+    knowsAbout: ["C++", "Java", "Python", "Artificial intelligence", "Low-latency systems", "Matching engines", "Time-series forecasting", "Volatility forecasting", "Test automation", "Safety-critical software"],
   };
 }

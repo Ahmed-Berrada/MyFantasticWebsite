@@ -7,7 +7,7 @@ export const fr: Dict = {
     homeDescription:
       "Ingénieur logiciel & IA : logiciel ferroviaire critique chez Siemens Mobility, moteurs de trading. Disponible pour un CDI à Paris dès septembre 2027.",
     jobTitle: "Ingénieur logiciel et IA",
-    person: "Ingénieur logiciel et IA. Alternant chez Siemens Mobility sur la ligne Crosstown de New York, élève-ingénieur à l'ESIEA (2027). Disponible pour un CDI à Paris à partir de septembre 2027.",
+    person: "Ingénieur logiciel et IA. Alternant chez Siemens Mobility sur la ligne Crosstown de New York, élève-ingénieur à l'ESIEA (2027). Disponible pour un CDI à partir de septembre 2027, à Paris ou à l'étranger.",
     writingTitle: "Articles, Ahmed Berrada",
     writingDescription: "Courtes notes techniques sur ce que j'ai mesuré ou construit : latence, déterminisme et vérification de code numérique.",
   },
@@ -106,14 +106,26 @@ export const fr: Dict = {
       plain:
         "Le cœur d'une plateforme de négociation en Java 21, construit pour être juste d'abord : ordres en FIX 4.4 ou en REST, chacun journalisé avant d'être apparié, et l'état exact reconstruit après un crash.",
       facts: [
-        "Vérifié par des tests de propriétés, un modèle de référence, un test de crash avec SIGKILL et des tests de session FIX sur un vrai socket, avec un seuil de 90 % de couverture en CI.",
-        "Le benchmark du moteur Java est la prochaine phase, volontairement : la justesse d'abord.",
-        "Il a commencé comme un prototype C++, aujourd'hui archivé, mesuré à 149 ns de médiane par opération sur un portable.",
+        "Vérifié par des tests de propriétés, un modèle de référence, un test de crash avec SIGKILL et des tests de session FIX sur un vrai socket, avec des seuils de couverture et de score de mutation en CI.",
+        "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul (p99 1,8 µs) sur une machine partagée à 4 vCPU ; c'est l'écriture sur disque, pas l'appariement, qui fixe la limite. Le prototype C++, archivé, tournait à 149 ns médianes par opération sur un portable.",
       ],
       demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet.",
       repo: "Order_Book sur GitHub",
       prototype: "Prototype C++ sur GitHub",
       show: "Voir le carnet d'ordres en direct",
+    },
+    volarena: {
+      title: "VolArena",
+      plain:
+        "Les nouveaux modèles de prévision IA battent-ils vraiment les modèles financiers classiques sur la volatilité, une fois le test impossible à truquer ? Un benchmark en direct et pré-enregistré sur le Bitcoin, l'Ether et Solana.",
+      facts: [
+        "Pour l'instant, dans un backtest sur 1 331 heures postérieures à la sortie de chaque modèle : à une heure, les cinq modèles de fondation ont une perte moyenne plus basse qu'un log-HAR saisonnier sur le Bitcoin et Solana, mais seul Chronos-2 sur l'Ether. À une semaine, face à un log-HAR simple, aucun.",
+        "Une prévision ne compte que si deux autorités extérieures l'ont horodatée avant l'ouverture de sa fenêtre. En direct depuis le 29 novembre 2026 ; premier regard confirmatoire le 27 février 2027. Article en brouillon.",
+      ],
+      summaryTitle: "À une heure, en backtest : modèles dont la perte moyenne est plus basse que la référence",
+      summaryItem: "{asset} : {k} sur {n}",
+      leaderboard: "Classement en direct",
+      repo: "VolArena sur GitHub",
     },
     pricer: {
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",
@@ -320,6 +332,14 @@ export const fr: Dict = {
       messages: "messages exacts à l'octet près",
       results: "résultats",
       simplified: "Simplifié. Aucun code ni détail de protocole Siemens n'est montré.",
+    },
+    vol: {
+      lower: "Perte moyenne plus basse que la référence",
+      higher: "Perte moyenne plus haute que la référence",
+      model: "Modèle",
+      table: "{horizon}, {n} fenêtres",
+      horizons: { "1h": "À une heure", "1d": "À un jour", "1w": "À une semaine" },
+      note: "Chaque valeur est la perte QLIKE moyenne d'un modèle divisée par celle de la référence (un log-HAR, avec des termes d'heure de la journée à une heure), sur les mêmes fenêtres, du {from} au {to}. La barre verticale vaut 1 : la référence. Backtest, code figé, purement descriptif ; le test confirmatoire est le test en direct.",
     },
   },
 };

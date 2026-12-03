@@ -10,12 +10,12 @@ export const casesEn: CaseStudy[] = [
     title: "Order Book: a matching engine, from C++ prototype to venue core",
     plain: "A matching engine built twice: in C++ to learn how fast a book can match, then in Java 21 as a venue core that journals every order and survives a crash.",
     stack: "C++17 prototype; Java 21, Spring Boot, QuickFIX/J, FIX 4.4",
-    status: "C++ prototype: measured, then archived. Java engine: phases 0 to 3 complete, phase 4 in progress, no performance numbers until phase 6.",
+    status: "C++ prototype: measured, then archived. Java engine: phases 0 to 4 and 10 complete, 5 to 9 in progress, measured with JMH and open-loop load tests.",
     repos: [
       { label: "Order_Book on GitHub", href: "https://github.com/Ahmed-Berrada/Order_Book" },
       { label: "C++ prototype (lob-engine, archived)", href: "https://github.com/Ahmed-Berrada/lob-engine" },
     ],
-    updated: "2026-11-27",
+    updated: "2026-12-03",
     sections: [
       {
         id: "problem",
@@ -49,15 +49,15 @@ export const casesEn: CaseStudy[] = [
           { t: "figure", id: "order-path" },
           {
             t: "p",
-            text: "Each command is appended to the instrument's journal (CRC-framed, synced to disk per command by default) and then processed by the single writer thread. Matching returns events. Execution reports, market data and the drop copy are built from those events, and the same journal serves crash recovery, audit and replay.",
+            text: "Each command is appended to the instrument's journal (CRC-framed, flushed to disk before the command is acknowledged; commands that queue together share one flush, which is called group commit) and then processed by the single writer thread. Matching returns events. Execution reports, market data and the drop copy are built from those events, and the same journal serves crash recovery, audit and replay.",
           },
           {
             t: "p",
-            text: "Interfaces: FIX 4.4 order entry with a drop copy for risk systems, a REST API described with OpenAPI, a level-2 market data feed over WebSocket and a sequenced binary feed with retransmission.",
+            text: "Interfaces: FIX 4.4 order entry with a drop copy for risk systems, a REST API described with OpenAPI, a level-2 market data feed over WebSocket and a sequenced binary feed with retransmission. Members, pre-trade limits and a kill switch sit in front of the books, and a standby replica receives every command synchronously, with manual, fenced failover.",
           },
           {
             t: "p",
-            text: "Deliberately simple first: cancel is O(n) inside a price level and the book sides are `TreeMap` instances. Both are to be measured with JMH before being optimised.",
+            text: "Measured before optimised. The first version kept each price level in an array, so a cancel scanned the level. JMH showed the cost growing with the level, to 2,015 ns at 10,000 orders; a linked queue brought it to 150 ns.",
           },
           { t: "h", text: "The prototype, in C++" },
           {
@@ -99,11 +99,31 @@ export const casesEn: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "CI is green on main (GitHub Actions runs `./mvnw verify`). The repository also defines a mutation-testing profile (PIT, with an 80% threshold on every engine module). It is run on demand, not in CI, so I do not quote a score.",
+            text: "CI is green on main. Besides `./mvnw verify`, a mutation-testing job (PIT) fails the build if any engine module's score drops below 80%.",
+          },
+          { t: "h", text: "Speed: the Java engine" },
+          {
+            t: "table",
+            head: ["Path, one instrument", "Commands/s", "p50 / p99"],
+            rows: [
+              ["Matching only", "2,200,000", "191 ns / 1.8 µs"],
+              ["With the journal, buffered by the OS", "500,000", "1.5 µs / 4.4 µs"],
+              ["Each command forced to disk (one thread, in process)", "5,900", "160 µs / 322 µs"],
+              ["Group commit, 64 clients waiting", "63,797", "933 µs / 2.1 ms"],
+            ],
+            note: "From the repository's docs/performance.md: a shared 4 vCPU cloud Xeon, OpenJDK 21, no pinning. Closed loops, so service time, not latency under a given arrival rate. JMH's own error bars are 10 to 40%: read these as orders of magnitude.",
           },
           {
             t: "p",
-            text: "The Java engine has no performance numbers yet: JMH micro-benchmarks and the zero-allocation hot path are phase 6. Every figure below is the C++ prototype's and says nothing about the Java code.",
+            text: "What they say: matching is not the bottleneck, durability is. Forcing every command to disk caps one instrument near 6,000 commands a second, whatever the load. Group commit, now the default, lifts that cap under load: about 11 times the throughput at 64 clients, with every acknowledged command still on disk.",
+          },
+          {
+            t: "p",
+            text: "End to end, an open-loop client that counts every stall (no coordinated omission) gets about 12,000 FIX requests a second through with a p99 under 0.1 s, against about 3,000 over REST, client and venue sharing the same 4 vCPUs. Above that, latency climbs (p99 about 0.5 s at 16,000 a second); at 20,000 the instrument's queue is full and new orders are refused at once with `OVERLOADED` instead of letting latency grow without bound.",
+          },
+          {
+            t: "p",
+            text: "Every figure below is the C++ prototype's and says nothing about the Java code.",
           },
           { t: "h", text: "Speed: the C++ prototype" },
           {
@@ -186,8 +206,8 @@ export const casesEn: CaseStudy[] = [
           {
             t: "list",
             items: [
-              "Phase 4: self-trade prevention, auctions, trading phases and circuit breakers.",
-              "Phase 6: JMH micro-benchmarks, a zero-allocation hot path and published latency for the Java engine, with its methodology, pinned to an isolated core, with the full histogram of every run.",
+              "Finish phases 5 to 9: the rest of pre-trade risk, regulatory evidence (surveillance alerts), security and operations.",
+              "Rerun the benchmarks on a machine with stable, pinned cores, then compare garbage collectors (G1, ZGC, Shenandoah) under the end-to-end load test.",
               "Carry the prototype's lesson over: size the Java engine's id map up front, and measure the memory cost against the latency gain.",
             ],
           },
@@ -282,6 +302,122 @@ export const casesEn: CaseStudy[] = [
           {
             t: "p",
             text: "I remain test bench owner until the apprenticeship ends in August 2027. From September 2027 I am looking for a permanent role: critical or embedded software, test and validation tooling, or performance-sensitive systems.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "volarena",
+    title: "VolArena: do AI forecasting models beat econometrics on volatility?",
+    plain: "A live, pre-registered benchmark: five AI time-series models against econometric ones on crypto volatility, each forecast timestamped before its window opens.",
+    stack: "Python 3.12, uv, GitHub Actions, RFC 3161 timestamps, Chronos-2, TimesFM 2.5, TiRex, Moirai 2, TTM",
+    status: "Live since 29 November 2026. Backtest results v1 frozen. First confirmatory look on 27 February 2027. Paper in draft.",
+    repos: [
+      { label: "VolArena on GitHub", href: "https://github.com/Ahmed-Berrada/volarena" },
+      { label: "Live leaderboard", href: "https://ahmed-berrada.github.io/volarena/" },
+      { label: "Results v1", href: "https://github.com/Ahmed-Berrada/volarena/blob/ba580c7/docs/results-v1.md" },
+    ],
+    updated: "2026-12-03",
+    sections: [
+      {
+        id: "problem",
+        blocks: [
+          {
+            t: "p",
+            text: "Time-series foundation models, such as Amazon's Chronos-2 or Google's TimesFM, forecast series they were never trained on. Papers report that they beat classical models. In finance, three shortcuts make such a win easy to manufacture: a weak benchmark, a sample that starts or stops on a tail event, and a test period the model may have seen in pretraining.",
+          },
+          {
+            t: "p",
+            text: "VolArena asks whether the win survives without them, on one well-studied target: the realized volatility of Bitcoin, Ether and Solana, one hour, one day and one week ahead. It is a methodological audit, not a trading product.",
+          },
+        ],
+      },
+      {
+        id: "constraints",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "Benchmarks properly specified: a log-HAR with hour-of-day terms at one hour, a log-HAR at one day and one week, beside GARCH variants and naive models. Fourteen models in all, every revision pinned.",
+              "A forecast for a window uses data up to one hour before it and is issued at least 15 minutes before it opens. It counts only if a timestamp from an outside authority (RFC 3161) proves it existed before the window opened; otherwise it is shown as unproven and left out of the tests.",
+              "Samples, hypotheses, tests and sample sizes are pre-registered. Every later change is a dated amendment in the repository.",
+              "One loss for volatility, QLIKE: one of the losses whose ranking in expectation survives a noisy but unbiased realized-volatility proxy (Patton, 2011).",
+              "No server: GitHub Actions runs everything, and the state lives on a branch of the repository.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "approach",
+        blocks: [
+          { t: "h", text: "The live loop" },
+          {
+            t: "p",
+            text: "Three times an hour, a workflow updates hourly statistics from Binance's one-minute bars, asks every model for the windows coming due, chains the batch into an append-only hash ledger, gets two timestamp tokens (FreeTSA and DigiCert), scores the windows that have closed and publishes the leaderboard. A daily job verifies the chain, the history and the proofs.",
+          },
+          { t: "h", text: "How it will conclude" },
+          {
+            t: "p",
+            text: "The confirmatory test is on the one-hour horizon: a power study shows that at one day, a 10% difference would take about 17 to 34 years to detect. Looks happen monthly from day 90, 27 February 2027, with O'Brien-Fleming-type alpha spending (Lan-DeMets), which keeps the overall false-positive rate at its nominal level across looks. Equivalence tests (TOST) and Holm's correction cover the other hypotheses.",
+          },
+          { t: "h", text: "Before the live test" },
+          {
+            t: "p",
+            text: "The same code, frozen, run over 2021 to 2026 and split at each foundation model's release date: only windows after it are free of pretraining contamination, and the earlier ones are reported as descriptive.",
+          },
+        ],
+      },
+      {
+        id: "result",
+        blocks: [
+          { t: "figure", id: "vol-ratios" },
+          {
+            t: "p",
+            text: "At one hour, on Bitcoin and Solana, the four probabilistic foundation models have a lower mean loss than the seasonal benchmark: ratios of 0.76 to 0.92, and a lower loss in 56 to 60% of hours. On Ether, only Chronos-2 does. TTM, which gives a point forecast rather than a distribution, loses in most hours. At one day they are also below 1, but one year of daily data cannot separate that from noise. At one week ahead, no foundation model has a lower mean loss than the benchmark.",
+          },
+          { t: "h", text: "Three ways to manufacture a win" },
+          {
+            t: "list",
+            items: [
+              "Drop the benchmark's seasonality. Without hour-of-day terms, log-HAR's one-hour loss rises by 10 to 20%, and in backtest every foundation model beats that weakened benchmark on every asset.",
+              "Choose the start date. One hour, the crash of 10 October 2025 at 21:00 UTC, moves TimesFM 2.5's Bitcoin ratio from 0.84 to 1.22. Samples that start before or after it rank the models in opposite orders.",
+              "Trust a backtest that overlaps pretraining. A difference-in-differences between backtest and clean periods cannot isolate contamination: its placebo fails on 7 of 15 daily series.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Deribit's implied volatility loses on QLIKE, as a volatility risk premium implies, but adds information to the benchmark at one day.",
+          },
+          {
+            t: "p",
+            text: "These numbers are descriptive. Disclosed limits: one venue, three highly correlated assets. The live test is the one that decides.",
+          },
+        ],
+      },
+      {
+        id: "reproduce",
+        blocks: [
+          {
+            t: "code",
+            text: "git clone https://github.com/Ahmed-Berrada/volarena\ncd volarena\nuv sync --group tsfm      # baselines, Chronos-2, TimesFM 2.5, TiRex (CPU)\nuv run pytest -q\n# the live state is on the orphan branch `live`\ngit fetch origin live && git worktree add state live\nexport VOLARENA_ROOT=state\nuv run volarena verify          # hash chain, batches, schema, source\nuv run volarena verify-tsa      # RFC 3161 proofs of the last 48 h",
+          },
+          {
+            t: "p",
+            text: "The backtest tables, their code commit and the decision record are in [results v1](https://github.com/Ahmed-Berrada/volarena/blob/ba580c7/docs/results-v1.md); `bash scripts/make_results_v1.sh` regenerates them.",
+          },
+        ],
+      },
+      {
+        id: "next",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "First confirmatory look on 27 February 2027, then monthly.",
+              "A fine-tuned Chronos-2, with a LoRA recipe frozen in advance, enters once its GPU run is published.",
+              "Finish the paper, now a draft, with the live result.",
+            ],
           },
         ],
       },

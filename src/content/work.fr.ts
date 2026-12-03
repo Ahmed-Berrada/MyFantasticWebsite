@@ -7,12 +7,12 @@ export const casesFr: CaseStudy[] = [
     title: "Order Book : un moteur d'appariement, du prototype C++ à la plateforme",
     plain: "Un moteur d'appariement construit deux fois : en C++ pour mesurer sa vitesse, puis en Java 21, qui journalise chaque ordre et survit à un crash.",
     stack: "Prototype C++17 ; Java 21, Spring Boot, QuickFIX/J, FIX 4.4",
-    status: "Prototype C++ : mesuré, puis archivé. Moteur Java : phases 0 à 3 terminées, phase 4 en cours, pas de chiffres de performance avant la phase 6.",
+    status: "Prototype C++ : mesuré, puis archivé. Moteur Java : phases 0 à 4 et 10 terminées, 5 à 9 en cours, mesuré avec JMH et des tests de charge en boucle ouverte.",
     repos: [
       { label: "Order_Book sur GitHub", href: "https://github.com/Ahmed-Berrada/Order_Book" },
       { label: "Prototype C++ (lob-engine, archivé)", href: "https://github.com/Ahmed-Berrada/lob-engine" },
     ],
-    updated: "2026-11-27",
+    updated: "2026-12-03",
     sections: [
       {
         id: "problem",
@@ -46,15 +46,15 @@ export const casesFr: CaseStudy[] = [
           { t: "figure", id: "order-path" },
           {
             t: "p",
-            text: "Chaque commande est ajoutée au journal de l'instrument (trames protégées par CRC, synchronisées sur disque à chaque commande par défaut) puis traitée par le thread écrivain unique. L'appariement renvoie des événements. Les rapports d'exécution, les données de marché et la copie de contrôle (drop copy) sont construits à partir de ces événements, et le même journal sert à la reprise après crash, à l'audit et au rejeu.",
+            text: "Chaque commande est ajoutée au journal de l'instrument (trames protégées par CRC, écrites sur disque avant que la commande soit acquittée ; les commandes qui attendent ensemble partagent une seule écriture forcée, ce qu'on appelle le group commit) puis traitée par le thread écrivain unique. L'appariement renvoie des événements. Les rapports d'exécution, les données de marché et la copie de contrôle (drop copy) sont construits à partir de ces événements, et le même journal sert à la reprise après crash, à l'audit et au rejeu.",
           },
           {
             t: "p",
-            text: "Interfaces : entrée d'ordres FIX 4.4 avec une drop copy pour les systèmes de risque, une API REST décrite en OpenAPI, un flux de données de marché de niveau 2 en WebSocket et un flux binaire séquencé avec retransmission.",
+            text: "Interfaces : entrée d'ordres FIX 4.4 avec une drop copy pour les systèmes de risque, une API REST décrite en OpenAPI, un flux de données de marché de niveau 2 en WebSocket et un flux binaire séquencé avec retransmission. Les membres, les limites pré-négociation et un coupe-circuit (kill switch) sont placés devant les carnets, et une réplique de secours reçoit chaque commande de façon synchrone, avec une bascule manuelle et du fencing : un primaire déchu ne peut plus rien acquitter.",
           },
           {
             t: "p",
-            text: "Volontairement simple d'abord : l'annulation est en O(n) dans un niveau de prix et les côtés du carnet sont des `TreeMap`. Les deux seront mesurés avec JMH avant d'être optimisés.",
+            text: "Mesurer avant d'optimiser. La première version rangeait chaque niveau de prix dans un tableau : une annulation parcourait le niveau. JMH a montré le coût croître avec le niveau, jusqu'à 2 015 ns à 10 000 ordres ; une file chaînée l'a ramené à 150 ns.",
           },
           { t: "h", text: "Le prototype, en C++" },
           {
@@ -96,11 +96,31 @@ export const casesFr: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "La CI est au vert sur main (GitHub Actions exécute `./mvnw verify`). Le dépôt définit aussi un profil de tests de mutation (PIT, avec un seuil de 80 % sur chaque module du moteur). Il est lancé à la demande, pas en CI : je ne cite donc aucun score.",
+            text: "La CI est au vert sur main. En plus de `./mvnw verify`, un job de tests de mutation (PIT) fait échouer le build si le score d'un module du moteur passe sous 80 %.",
+          },
+          { t: "h", text: "Vitesse : le moteur Java" },
+          {
+            t: "table",
+            head: ["Chemin, un instrument", "Commandes/s", "p50 / p99"],
+            rows: [
+              ["Appariement seul", "2 200 000", "191 ns / 1,8 µs"],
+              ["Avec le journal, mis en tampon par l'OS", "500 000", "1,5 µs / 4,4 µs"],
+              ["Chaque commande forcée sur disque (un thread, en processus)", "5 900", "160 µs / 322 µs"],
+              ["Group commit, 64 clients en attente", "63 797", "933 µs / 2,1 ms"],
+            ],
+            note: "Source : docs/performance.md du dépôt. Un Xeon cloud partagé à 4 vCPU, OpenJDK 21, sans épinglage. Boucles fermées : temps de service, pas latence sous un débit d'arrivée donné. Les barres d'erreur de JMH vont de 10 à 40 % : ce sont des ordres de grandeur.",
           },
           {
             t: "p",
-            text: "Le moteur Java n'a pas encore de chiffres de performance : les micro-benchmarks JMH et le chemin critique sans allocation sont la phase 6. Tous les chiffres ci-dessous sont ceux du prototype C++ et ne disent rien du code Java.",
+            text: "Ce qu'ils disent : l'appariement n'est pas le goulot, la durabilité l'est. Forcer chaque commande sur disque plafonne un instrument vers 6 000 commandes par seconde, quelle que soit la charge. Le group commit, désormais par défaut, lève ce plafond sous charge : environ 11 fois le débit à 64 clients, chaque commande acquittée restant sur disque.",
+          },
+          {
+            t: "p",
+            text: "De bout en bout, un client en boucle ouverte qui compte chaque blocage (sans omission coordonnée) fait passer environ 12 000 requêtes FIX par seconde avec un p99 sous 0,1 s, contre environ 3 000 en REST, client et marché partageant les mêmes 4 vCPU. Au-delà, la latence grimpe (p99 vers 0,5 s à 16 000 par seconde) ; à 20 000 la file de l'instrument est pleine et les nouveaux ordres sont refusés aussitôt avec `OVERLOADED` au lieu de laisser la latence croître sans limite.",
+          },
+          {
+            t: "p",
+            text: "Tous les chiffres ci-dessous sont ceux du prototype C++ et ne disent rien du code Java.",
           },
           { t: "h", text: "Vitesse : le prototype C++" },
           {
@@ -183,8 +203,8 @@ export const casesFr: CaseStudy[] = [
           {
             t: "list",
             items: [
-              "Phase 4 : prévention de l'auto-appariement, enchères, phases de négociation et coupe-circuits.",
-              "Phase 6 : micro-benchmarks JMH, chemin critique sans allocation et latence publiée pour le moteur Java, avec sa méthodologie, sur un cœur isolé, avec l'histogramme complet de chaque exécution.",
+              "Terminer les phases 5 à 9 : le reste du risque pré-négociation, les preuves réglementaires (alertes de surveillance), la sécurité et l'exploitation.",
+              "Relancer les benchmarks sur une machine aux cœurs stables et épinglés, puis comparer les ramasse-miettes (G1, ZGC, Shenandoah) sous le test de charge de bout en bout.",
               "Reprendre la leçon du prototype : prédimensionner la table d'identifiants du moteur Java, et mesurer le coût en mémoire face au gain de latence.",
             ],
           },
@@ -279,6 +299,122 @@ export const casesFr: CaseStudy[] = [
           {
             t: "p",
             text: "Je reste responsable du banc de test jusqu'à la fin de l'alternance, en août 2027. À partir de septembre 2027, je cherche un CDI : logiciel critique ou embarqué, outillage de test et de validation, ou systèmes où la performance compte.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "volarena",
+    title: "VolArena : l'IA prévoit-elle la volatilité mieux que l'économétrie ?",
+    plain: "Un benchmark en direct et pré-enregistré : cinq modèles IA de séries temporelles contre l'économétrie sur la volatilité crypto, chaque prévision horodatée.",
+    stack: "Python 3.12, uv, GitHub Actions, horodatage RFC 3161, Chronos-2, TimesFM 2.5, TiRex, Moirai 2, TTM",
+    status: "En direct depuis le 29 novembre 2026. Résultats de backtest v1 figés. Premier regard confirmatoire le 27 février 2027. Article en brouillon.",
+    repos: [
+      { label: "VolArena sur GitHub", href: "https://github.com/Ahmed-Berrada/volarena" },
+      { label: "Classement en direct", href: "https://ahmed-berrada.github.io/volarena/" },
+      { label: "Résultats v1", href: "https://github.com/Ahmed-Berrada/volarena/blob/ba580c7/docs/results-v1.md" },
+    ],
+    updated: "2026-12-03",
+    sections: [
+      {
+        id: "problem",
+        blocks: [
+          {
+            t: "p",
+            text: "Les modèles de fondation pour séries temporelles, comme Chronos-2 d'Amazon ou TimesFM de Google, prévoient des séries sur lesquelles ils n'ont jamais été entraînés. Des articles rapportent qu'ils battent les modèles classiques. En finance, trois raccourcis rendent une telle victoire facile à fabriquer : une référence faible, un échantillon qui commence ou s'arrête sur un événement extrême, et une période de test que le modèle a pu voir à l'entraînement.",
+          },
+          {
+            t: "p",
+            text: "VolArena demande si la victoire survit sans eux, sur une cible bien étudiée : la volatilité réalisée du Bitcoin, de l'Ether et de Solana, à une heure, un jour et une semaine. C'est un audit méthodologique, pas un produit de trading.",
+          },
+        ],
+      },
+      {
+        id: "constraints",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "Des références bien spécifiées : un log-HAR avec des termes d'heure de la journée à une heure, un log-HAR à un jour et une semaine, à côté de variantes GARCH et de modèles naïfs. Quatorze modèles en tout, chaque révision épinglée.",
+              "La prévision d'une fenêtre utilise les données jusqu'à une heure avant et est émise au moins 15 minutes avant son ouverture. Elle ne compte que si un horodatage d'une autorité extérieure (RFC 3161) prouve qu'elle existait avant l'ouverture ; sinon elle est marquée non prouvée et exclue des tests.",
+              "Échantillons, hypothèses, tests et tailles d'échantillon sont pré-enregistrés. Tout changement ultérieur est un amendement daté dans le dépôt.",
+              "Une seule perte pour la volatilité, QLIKE : une des pertes dont le classement en espérance résiste à un proxy de volatilité réalisée bruité mais sans biais (Patton, 2011).",
+              "Pas de serveur : GitHub Actions fait tout tourner, et l'état vit sur une branche du dépôt.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "approach",
+        blocks: [
+          { t: "h", text: "La boucle en direct" },
+          {
+            t: "p",
+            text: "Trois fois par heure, un workflow met à jour les statistiques horaires à partir des barres d'une minute de Binance, demande à chaque modèle les fenêtres qui arrivent, chaîne le lot dans un registre de hachage en ajout seul, obtient deux jetons d'horodatage (FreeTSA et DigiCert), note les fenêtres fermées et publie le classement. Une tâche quotidienne vérifie la chaîne, l'historique et les preuves.",
+          },
+          { t: "h", text: "Comment il conclura" },
+          {
+            t: "p",
+            text: "Le test confirmatoire porte sur l'horizon d'une heure : une étude de puissance montre qu'à un jour, détecter une différence de 10 % prendrait environ 17 à 34 ans. Les regards ont lieu chaque mois à partir du jour 90, le 27 février 2027, avec une dépense d'alpha de type O'Brien-Fleming (Lan-DeMets), qui maintient le taux global de faux positifs malgré les regards répétés. Des tests d'équivalence (TOST) et la correction de Holm couvrent les autres hypothèses.",
+          },
+          { t: "h", text: "Avant le test en direct" },
+          {
+            t: "p",
+            text: "Le même code, figé, rejoué sur 2021 à 2026 et coupé à la date de sortie de chaque modèle de fondation : seules les fenêtres postérieures sont exemptes de contamination par l'entraînement, les autres sont présentées comme descriptives.",
+          },
+        ],
+      },
+      {
+        id: "result",
+        blocks: [
+          { t: "figure", id: "vol-ratios" },
+          {
+            t: "p",
+            text: "À une heure, sur le Bitcoin et Solana, les quatre modèles de fondation probabilistes ont une perte moyenne plus basse que la référence saisonnière : des ratios de 0,76 à 0,92, et une perte plus basse dans 56 à 60 % des heures. Sur l'Ether, seul Chronos-2 y parvient. TTM, qui donne une prévision ponctuelle plutôt qu'une distribution, perd la plupart des heures. À un jour ils sont aussi sous 1, mais un an de données journalières ne permet pas de distinguer cela du bruit. À une semaine, aucun modèle de fondation n'a une perte moyenne plus basse que la référence.",
+          },
+          { t: "h", text: "Trois façons de fabriquer une victoire" },
+          {
+            t: "list",
+            items: [
+              "Retirer la saisonnalité de la référence. Sans termes d'heure de la journée, la perte à une heure du log-HAR augmente de 10 à 20 %, et en backtest chaque modèle de fondation bat cette référence affaiblie sur chaque actif.",
+              "Choisir la date de départ. Une seule heure, le krach du 10 octobre 2025 à 21:00 UTC, fait passer le ratio de TimesFM 2.5 sur le Bitcoin de 0,84 à 1,22. Des échantillons qui commencent avant ou après classent les modèles dans des ordres opposés.",
+              "Se fier à un backtest qui recouvre l'entraînement. Une double différence entre périodes de backtest et périodes propres ne peut pas isoler la contamination : son placebo échoue sur 7 des 15 séries journalières.",
+            ],
+          },
+          {
+            t: "p",
+            text: "La volatilité implicite de Deribit perd sur QLIKE, comme le laisse attendre une prime de risque de volatilité, mais apporte de l'information à la référence à un jour.",
+          },
+          {
+            t: "p",
+            text: "Ces chiffres sont descriptifs. Limites déclarées : une seule plateforme, trois actifs très corrélés. C'est le test en direct qui tranchera.",
+          },
+        ],
+      },
+      {
+        id: "reproduce",
+        blocks: [
+          {
+            t: "code",
+            text: "git clone https://github.com/Ahmed-Berrada/volarena\ncd volarena\nuv sync --group tsfm      # baselines, Chronos-2, TimesFM 2.5, TiRex (CPU)\nuv run pytest -q\n# the live state is on the orphan branch `live`\ngit fetch origin live && git worktree add state live\nexport VOLARENA_ROOT=state\nuv run volarena verify          # hash chain, batches, schema, source\nuv run volarena verify-tsa      # RFC 3161 proofs of the last 48 h",
+          },
+          {
+            t: "p",
+            text: "Les tableaux du backtest, leur commit de code et le registre des décisions sont dans les [résultats v1](https://github.com/Ahmed-Berrada/volarena/blob/ba580c7/docs/results-v1.md) ; `bash scripts/make_results_v1.sh` les régénère.",
+          },
+        ],
+      },
+      {
+        id: "next",
+        blocks: [
+          {
+            t: "list",
+            items: [
+              "Premier regard confirmatoire le 27 février 2027, puis chaque mois.",
+              "Un Chronos-2 affiné, avec une recette LoRA figée à l'avance, entre une fois son entraînement GPU publié.",
+              "Terminer l'article, aujourd'hui en brouillon, avec le résultat en direct.",
+            ],
           },
         ],
       },

@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * The ten-second answer: who (the name, largest), what (the role), what for (the CDI line), how to reach (three
+ * The ten-second answer: who (the name, largest), what (the role), what for (the permanent-role line), how to reach (three
  * actions). The slogan follows as a subtitle; the Crosstown graph sits beside the text, not under it.
  */
 export default function Hero({ t, cvHref, cvOtherHref }: Props) {

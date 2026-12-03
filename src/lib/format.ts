@@ -35,3 +35,8 @@ export function fmtMops(opsPerSecond: number, lang: Lang, digits = 2): string {
 export function fill(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 }
+
+/** An ISO date as words, "4 November 2025" / "4 novembre 2025", read in UTC so the day never shifts. */
+export function fmtDate(iso: string, lang: Lang): string {
+  return new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}

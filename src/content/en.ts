@@ -7,9 +7,9 @@ export const en = {
   meta: {
     homeTitle: "Ahmed Berrada, software and AI engineer",
     homeDescription:
-      "Software & AI engineer: safety-critical rail software at Siemens Mobility, trading engines. Open to a CDI in Paris from September 2027.",
+      "Software & AI engineer: safety-critical rail software at Siemens Mobility, trading engines. Open to a permanent role from September 2027.",
     jobTitle: "Software and AI engineer",
-    person: "Software and AI engineer. Apprentice at Siemens Mobility on New York's Crosstown line, ESIEA engineering student (2027). Open to a CDI in Paris from September 2027.",
+    person: "Software and AI engineer. Apprentice at Siemens Mobility on New York's Crosstown line, ESIEA engineering student (2027). Open to a permanent role from September 2027, in Paris or abroad.",
     writingTitle: "Writing, Ahmed Berrada",
     writingDescription: "Short technical notes on things I measured or built: latency, determinism and checking numerical code.",
   },
@@ -34,7 +34,7 @@ export const en = {
   hero: {
     name: "Ahmed Berrada",
     role: "Software & AI engineer. I build systems that have to work, from New York's subway signalling to trading engines.",
-    open: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
+    open: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
     status: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility. French, English and Arabic.",
     proof: "At Siemens Mobility I built the tool that tests the radio software of New York's subway. The teams in France and India use it today.",
     thesis: ["Right first.", "Then fast."],
@@ -108,14 +108,26 @@ export const en = {
       plain:
         "The core of a trading venue in Java 21, built to be right first: orders over FIX 4.4 or REST, each one journaled before it is matched, and the exact state rebuilt after a crash.",
       facts: [
-        "Checked by property-based tests, a reference model, a SIGKILL crash test and FIX session tests over a real socket, with a 90% coverage gate in CI.",
-        "Benchmarking the Java engine is the next phase, on purpose: correctness came first.",
-        "It started as a C++ prototype, now archived, measured at a 149 ns median per operation on a laptop.",
+        "Checked by property-based tests, a reference model, a SIGKILL crash test and FIX session tests over a real socket, with coverage and mutation-score gates in CI.",
+        "Measured after it was right: about 2.2 million commands a second through matching alone (p99 1.8 µs) on a shared 4 vCPU machine; writing to disk, not matching, sets the limit. The archived C++ prototype ran at a 149 ns median per operation on a laptop.",
       ],
       demo: "A TypeScript port of the prototype's structure, running in this tab.",
       repo: "Order_Book on GitHub",
       prototype: "C++ prototype on GitHub",
       show: "Show the live order book",
+    },
+    volarena: {
+      title: "VolArena",
+      plain:
+        "Do new AI forecasting models really beat classic finance models on market volatility, once the test cannot be gamed? A live, pre-registered benchmark on Bitcoin, Ether and Solana.",
+      facts: [
+        "So far, in a backtest on 1,331 hours after every model's release: one hour ahead, all five foundation models have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana, but only Chronos-2 on Ether. One week ahead, against a plain log-HAR, none does.",
+        "A forecast counts only if two outside authorities timestamped it before its window opened. Live since 29 November 2026; first confirmatory look on 27 February 2027. Paper in draft.",
+      ],
+      summaryTitle: "One hour ahead, in backtest: models with a lower mean loss than the benchmark",
+      summaryItem: "{asset}: {k} of {n}",
+      leaderboard: "Live leaderboard",
+      repo: "VolArena on GitHub",
     },
     pricer: {
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",
@@ -199,7 +211,7 @@ export const en = {
       { line: "school", when: "Sep 2026", name: "GDG on Campus ESIEA", note: "Co-founder" },
       { line: "school", when: "Nov 2026", name: "Junction", note: "Hackathon, Espoo" },
       { line: "work", when: "Nov 2026", name: "First delivery", note: "The test tooling ships with a CRG release" },
-      { line: "end", when: "Sep 2027", name: "Next stop", note: "A CDI in Paris" },
+      { line: "end", when: "Sep 2027", name: "Next stop", note: "A permanent role, in Paris or abroad" },
     ],
   },
   contact: {
@@ -214,7 +226,7 @@ export const en = {
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Open to a CDI in Paris from September 2027, or a role abroad with visa sponsorship.",
+    status: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
     live: "The train graph, radio link, order book and pricer on this site run live in your browser.",
   },
   notFound: {
@@ -322,6 +334,14 @@ export const en = {
       messages: "byte-exact messages",
       results: "results",
       simplified: "Simplified. No Siemens code or protocol detail is shown.",
+    },
+    vol: {
+      lower: "Lower mean loss than the benchmark",
+      higher: "Higher mean loss than the benchmark",
+      model: "Model",
+      table: "{horizon}, {n} windows",
+      horizons: { "1h": "One hour ahead", "1d": "One day ahead", "1w": "One week ahead" },
+      note: "Each value is a model's mean QLIKE loss divided by the benchmark's (a log-HAR, with hour-of-day terms at one hour), on the same windows, from {from} to {to}. The vertical bar is 1: the benchmark. Backtest, frozen code, descriptive only; the confirmatory test is the live one.",
     },
   },
 };

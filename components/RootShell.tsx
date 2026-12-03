@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import ScrollStops from "./ScrollStops";
 import { body, display, mono } from "@/src/lib/fonts";
 import type { Lang } from "@/src/content/types";
 
@@ -12,6 +13,7 @@ export default function RootShell({ lang, skip, children }: { lang: Lang; skip: 
           {skip}
         </a>
         {children}
+        <ScrollStops />
         <Analytics />
         <SpeedInsights />
       </body>

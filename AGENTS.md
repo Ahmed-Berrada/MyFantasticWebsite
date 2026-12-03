@@ -2,16 +2,18 @@
 
 ## Project snapshot
 - Portfolio for ahmedberrada.com. Goal: a recruiter knows within 10 seconds who he is, what job he wants, his proof
-  and how to reach him. Headline: "Software & AI engineer" (AI is his ESIEA major), open to a CDI in Paris from
+  and how to reach him. Headline: "Software & AI engineer" (AI is his ESIEA major), open to a permanent role (a CDI) in Paris from
   September 2027 or a role abroad with visa sponsorship (he needs one everywhere outside France; not Morocco). No phone
   number anywhere public, site or CV PDFs. Targets the
   best-paid roles (finance first, then AI and maths). Siemens Mobility is the flagship story; the slogan
   "Right first. Then fast." is a subtitle.
 - Home page, in this order: Hero (name largest, role, CDI line, Email / CV / LinkedIn, Crosstown graph) -> Siemens
-  (project + dated path) -> Work (Order Book; the AI project returns only once shipped) -> Writing (compact list) -> Background (two-line
-  metro map + education, tools, languages) -> Contact. Only two interactive pieces on it: the hero graph and the
+  (project + dated path) -> Work (Order Book, VolArena) -> Writing (compact list) -> Background (two-line
+  metro map + education, tools, languages) -> Contact. Only two interactive pieces on it (the VolArena figure is static): the hero graph and the
   order-book demo (behind a button on phones). Every number appears once per depth: once on the home page, then in
-  detail in the case study. Keep it short: about 4,800 px on desktop, about 8 phone screens today.
+  detail in the case study (a card's figure may carry the numbers its facts summarise in words, never both). Keep it
+  short: about 5,200 px on desktop and under 9 phone screens with two cards (measure with a script, re-check after any
+  change to the home page). On phones the VolArena table becomes a three-line summary and the tools list folds away.
 - Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, vitest. Deployed on Vercel.
 - Two languages: English at `/`, French under `/fr`. Route groups `(en)` and `(fr)/fr` each have their own root layout
   (`<html lang>`), both using `components/RootShell.tsx`. Pages are thin: they call `components/*Page.tsx` with a `lang`.
@@ -26,9 +28,10 @@
   English uses "90%", French "90 %".
 - Every number must trace to the CV (v3), a repository README or CI, or `src/content/bench` (measured with
   `scripts/bench-lob-engine.sh`). Do not round up, merge projects or quote a figure under a project it does not belong to:
-  Order Book is one project built twice: **lob-engine** (C++17, archived) is its prototype and owns every latency
-  figure; the Java engine (Order_Book repo) owns the correctness work and has no performance numbers until its phase 6.
-  Always say which version a number belongs to. `/work/lob-engine` redirects to `/work/order-book`.
+  Order Book is one project built twice: **lob-engine** (C++17, archived) is its prototype and owns the laptop
+  latency figures (149 ns median); the Java engine (Order_Book repo) owns the correctness work and its own figures from
+  the repo's `docs/performance.md` (shared 4 vCPU cloud machine, JMH error bars 10 to 40%, closed loops). Always say
+  which version a number belongs to, and never compare the two machines' numbers. `/work/lob-engine` redirects to `/work/order-book`.
 - Quote the first published lob-engine figures next to the reproduced ones, and say which is which. The README did not
   record the hardware of the first run; the reproductions are from an HP ProBook 450 G7 (i7-10510U, powersave governor, no pinning).
 - Siemens work is internal: only what the CV says. Illustrative frames are labelled as such. No real frames or code.
@@ -40,8 +43,11 @@
 - The C++ prototype pools its orders but is not allocation-free (id map, new levels, trade vectors): never claim
   "no allocation" for it. Name the benchmark's limits rather than hide them.
 - No invented testimonials, logos or client claims. The AWS certificate and the `/consulting` page are deliberately not on the site.
-- Projects shown: Order Book (Java engine leads, the archived C++ prototype in one line). The AI project gets a card
-  and a case study only once it ships, after a GitHub audit; no placeholder. The GPU pricer
+- Projects shown: Order Book (Java engine leads, the archived C++ prototype in one line), then VolArena (live,
+  pre-registered volatility-forecasting benchmark). VolArena's figures come from `src/content/bench/volarena-v1.json`, a
+  copy of the repo's frozen `docs/findings.json` (commit in `volarena.ts`): always call them backtest, descriptive; never
+  "beats" without "in backtest"; the confirmatory test is the live one (first look 2027-02-27). Any further AI project
+  gets a card only once it ships, after a GitHub audit; no placeholder. The GPU pricer
   lives only in its note. The market data pipeline was removed (not hosted); its URLs redirect (307) to `#work`.
 - Case studies and notes end with `PageEnd` (next page, email, CV). Errors render `ErrorPage` per language; the 404 sits
   inside `SiteShell`.
@@ -59,6 +65,10 @@
 - The radio demo takes input from its own field, never from a window-wide key listener. Hover state must survive a
   frame getting shorter (guard indexes against the current frame).
 - Large statistics never animate through wrong values.
+- English pages say "permanent role", never "CDI" (French jargon); French pages keep "CDI".
+- Scrollable regions use `.scroll-x` with `tabIndex={0}` and a label; `components/ScrollStops.tsx` drops the tab stop
+  once the page runs if the region does not overflow. Table columns whose cells all start with a digit are
+  right-aligned (`components/Blocks.tsx`).
 - The hero carries a plain-words proof line; the Siemens section on the home page avoids acronyms beyond CBTC (they
   live in the case study). The radio demo shows a two-car New York subway train and labels every device in plain
   words; typing `sl` in its field sends an original ASCII steam locomotive across (a wink, never the main visual).
