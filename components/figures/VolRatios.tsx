@@ -26,8 +26,8 @@ function ratioText(v: number, lang: Lang): string {
 }
 
 /**
- * VolArena's backtest as a table of dot plots: per model and asset, the ratio of its QLIKE loss to the benchmark (seasonal log-HAR at 1h, log-HAR at 1d and 1w)
- * benchmark's, on one shared scale with the benchmark at 1. Yellow only below 1. Every value is printed, so colour
+ * VolArena's backtest as a table of dot plots: per model and asset, the ratio of its QLIKE loss to the benchmark's (seasonal log-HAR at 1h, log-HAR at 1d and 1w)
+ * loss, on one shared scale with the benchmark at 1. Yellow only below 1. Every value is printed, so colour
  * is never the only cue. Static: no script.
  */
 export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang; horizons: Horizon[]; id: string }) {
