@@ -4,6 +4,7 @@ import IdMapProbe from "./IdMapProbe";
 import LatencyHistogram from "./LatencyHistogram";
 import LobResults from "./LobResults";
 import OrderPath from "./OrderPath";
+import VolRatios from "./VolRatios";
 import LiveOrderBook from "../LiveOrderBook";
 import MonteCarloLab from "../MonteCarloLab";
 import RadioLink from "../RadioLink";
@@ -26,6 +27,8 @@ export default function Figure({ id, lang }: { id: FigureId; lang: Lang }) {
       return <IdMapProbe t={t.probe} lang={lang} />;
     case "order-path":
       return <OrderPath t={t.order} />;
+    case "vol-ratios":
+      return <VolRatios t={t.vol} lang={lang} horizons={["1h", "1d", "1w"]} id="vol-ratios" />;
     case "cbtc-bench":
       return <BenchFlow t={t.bench} />;
     // The live demos: interactive figures inside the case studies and notes they illustrate.

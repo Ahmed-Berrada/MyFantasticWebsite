@@ -321,5 +321,13 @@ export const fr: Dict = {
       results: "résultats",
       simplified: "Simplifié. Aucun code ni détail de protocole Siemens n'est montré.",
     },
+    vol: {
+      lower: "Perte moyenne plus basse que la référence",
+      higher: "Perte moyenne plus haute",
+      model: "Modèle",
+      table: "{horizon}, {n} fenêtres",
+      horizons: { "1h": "À une heure", "1d": "À un jour", "1w": "À une semaine" },
+      note: "Chaque valeur est la perte QLIKE moyenne d'un modèle divisée par celle d'une référence HAR saisonnière, sur les mêmes fenêtres, du {from} au {to}. La barre verticale vaut 1 : la référence. Backtest, code figé, purement descriptif ; le test confirmatoire est le test en direct.",
+    },
   },
 };

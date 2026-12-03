@@ -10,7 +10,8 @@ export type FigureId =
   | "radio-link"
   | "order-book-demo"
   | "mc-lab"
-  | "mc-speedup";
+  | "mc-speedup"
+  | "vol-ratios";
 
 /**
  * A block of article content. Text supports `code` spans and [label](href) links;

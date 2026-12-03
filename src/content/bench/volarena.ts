@@ -25,7 +25,7 @@ export interface Ratio {
   share_better: number;
 }
 
-export const volarena = findings as typeof findings & { ratios: Ratio[] };
+export const volarena = findings as Omit<typeof findings, "ratios"> & { ratios: Ratio[] };
 
 /** The ratios at one horizon, as rows (models, in file order) by columns (assets, in file order). */
 export function ratioGrid(h: Horizon): { models: string[]; assets: string[]; at: (model: string, asset: string) => Ratio } {

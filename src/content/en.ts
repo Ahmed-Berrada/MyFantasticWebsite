@@ -323,6 +323,14 @@ export const en = {
       results: "results",
       simplified: "Simplified. No Siemens code or protocol detail is shown.",
     },
+    vol: {
+      lower: "Lower mean loss than the benchmark",
+      higher: "Higher mean loss",
+      model: "Model",
+      table: "{horizon}, {n} windows",
+      horizons: { "1h": "One hour ahead", "1d": "One day ahead", "1w": "One week ahead" },
+      note: "Each value is a model's mean QLIKE loss divided by that of a seasonal HAR benchmark, on the same windows, from {from} to {to}. The vertical bar is 1: the benchmark. Backtest, frozen code, descriptive only; the confirmatory test is the live one.",
+    },
   },
 };
 
