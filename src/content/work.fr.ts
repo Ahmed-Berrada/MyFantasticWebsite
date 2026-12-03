@@ -101,12 +101,12 @@ export const casesFr: CaseStudy[] = [
           { t: "h", text: "Vitesse : le moteur Java" },
           {
             t: "table",
-            head: ["Chemin, un instrument", "Commandes par seconde", "p50", "p99"],
+            head: ["Chemin, un instrument", "Commandes/s", "p50 / p99"],
             rows: [
-              ["Appariement seul", "2 200 000", "191 ns", "1,8 µs"],
-              ["Avec le journal, mis en tampon par l'OS", "500 000", "1,5 µs", "4,4 µs"],
-              ["Chaque commande forcée sur disque (un thread, en processus)", "5 900", "160 µs", "322 µs"],
-              ["Group commit, 64 clients en attente", "63 797", "933 µs", "2,1 ms"],
+              ["Appariement seul", "2 200 000", "191 ns / 1,8 µs"],
+              ["Avec le journal, mis en tampon par l'OS", "500 000", "1,5 µs / 4,4 µs"],
+              ["Chaque commande forcée sur disque (un thread, en processus)", "5 900", "160 µs / 322 µs"],
+              ["Group commit, 64 clients en attente", "63 797", "933 µs / 2,1 ms"],
             ],
             note: "Source : docs/performance.md du dépôt. Un Xeon cloud partagé à 4 vCPU, OpenJDK 21, sans épinglage. Boucles fermées : temps de service, pas latence sous un débit d'arrivée donné. Les barres d'erreur de JMH vont de 10 à 40 % : ce sont des ordres de grandeur.",
           },

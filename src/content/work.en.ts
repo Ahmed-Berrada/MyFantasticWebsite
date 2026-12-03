@@ -104,12 +104,12 @@ export const casesEn: CaseStudy[] = [
           { t: "h", text: "Speed: the Java engine" },
           {
             t: "table",
-            head: ["Path, one instrument", "Commands per second", "p50", "p99"],
+            head: ["Path, one instrument", "Commands/s", "p50 / p99"],
             rows: [
-              ["Matching only", "2,200,000", "191 ns", "1.8 µs"],
-              ["With the journal, buffered by the OS", "500,000", "1.5 µs", "4.4 µs"],
-              ["Each command forced to disk (one thread, in process)", "5,900", "160 µs", "322 µs"],
-              ["Group commit, 64 clients waiting", "63,797", "933 µs", "2.1 ms"],
+              ["Matching only", "2,200,000", "191 ns / 1.8 µs"],
+              ["With the journal, buffered by the OS", "500,000", "1.5 µs / 4.4 µs"],
+              ["Each command forced to disk (one thread, in process)", "5,900", "160 µs / 322 µs"],
+              ["Group commit, 64 clients waiting", "63,797", "933 µs / 2.1 ms"],
             ],
             note: "From the repository's docs/performance.md: a shared 4 vCPU cloud Xeon, OpenJDK 21, no pinning. Closed loops, so service time, not latency under a given arrival rate. JMH's own error bars are 10 to 40%: read these as orders of magnitude.",
           },

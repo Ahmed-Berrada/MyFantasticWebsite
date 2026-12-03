@@ -38,16 +38,18 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
                 <code>{b.text}</code>
               </pre>
             );
-          case "table":
+          case "table": {
+            // A column whose every cell starts with a digit holds figures: right-aligned, tabular digits.
+            const numeric = b.head.map((_, ci) => ci > 0 && b.rows.every((r) => /^\d/.test(r[ci])));
             return (
               <figure key={i} className="my-8">
                 {/* Two-column tables wrap on phones; wider ones keep a minimum width and scroll, with a shadow cue. */}
                 <div className="scroll-x overflow-x-auto" tabIndex={0} role="region" aria-label={b.note ?? b.head.join(", ")}>
-                  <table className={`w-full border-collapse text-left text-[15px] ${b.head.length > 2 ? "min-w-[520px]" : ""}`}>
+                  <table className={`w-full border-collapse text-left text-[15px] ${b.head.length > 3 ? "min-w-[520px]" : ""}`}>
                     <thead>
                       <tr className="border-b border-line-2">
-                        {b.head.map((h) => (
-                          <th key={h} className="px-3 py-2.5 font-medium text-ink-2">
+                        {b.head.map((h, ci) => (
+                          <th key={h} scope="col" className={`px-3 py-2.5 font-medium text-ink-2 ${numeric[ci] ? "text-right" : ""}`}>
                             {h}
                           </th>
                         ))}
@@ -57,7 +59,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
                       {b.rows.map((r, ri) => (
                         <tr key={ri} className="border-b border-line align-top">
                           {r.map((c, ci) => (
-                            <td key={ci} className={`px-3 py-2.5 leading-snug ${ci === 0 ? "font-medium text-ink" : "text-ink-2"}`}>
+                            <td key={ci} className={`px-3 py-2.5 leading-snug ${ci === 0 ? "font-medium text-ink" : "text-ink-2"} ${numeric[ci] ? "text-right whitespace-nowrap tabular" : ""}`}>
                               <Rich text={c} lang={lang} />
                             </td>
                           ))}
@@ -69,6 +71,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
                 {b.note && <figcaption className="mt-3 text-sm text-muted">{b.note}</figcaption>}
               </figure>
             );
+          }
           case "figure":
             return <Figure key={i} id={b.id} lang={lang} />;
         }
